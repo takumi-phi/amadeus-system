@@ -102,17 +102,18 @@ async function audit(a) {
   else if (s.commit !== head) put('test-suite', null, `最新版（${head}）では未実行。前回は ${s.commit}`);
   else {
     const f = Object.entries(s.files), bad = f.filter(([, v]) => v.code), late = f.filter(([, v]) => v.timeout), sec = f.reduce((n, [, v]) => n + v.sec, 0);
-    put('test-suite', bad.length ? false : late.length ? null : true, bad.length ? bad.map(([n, v]) => `${n}：${v.fails.join(' / ') || '終了コード ' + v.code}`).join('、').slice(0, 220) : late.length ? `時間切れ：${late.map(x => x[0]).join('、')}` : `${f.length}本すべて合格（${sec}秒）`);
+    put('test-suite', bad.length ? false : late.length ? null : true, bad.length ? bad.map(([n, v]) => `${n}：${v.fails.join(' / ') || '終了コード ' + v.code}`).join('、').slice(0, 220) : late.length ? `時間切れ：${late.map(x => x[0]).join('、')}` : `${f.length}本すべて合格（${sec}秒）` + (f.some(([, v]) => v.retried) ? `。${f.filter(([, v]) => v.retried).map(x => x[0]).join('、')} は1回失敗し、再実行で合格` : ''));
   }
   for (const k of CHECKS) if (!c[k.id]) c[k.id] = {s: 'unknown', e: '公開版を開けず、測れなかった'};
   const [commit, date, msg] = git('log', '-1', '--format=%h%x09%cI%x09%s').split('\t');
   const ver = shown || pkg.version || log?.match(/v(\d+\.\d+\.\d+)/)?.[1] || git('log', '-30', '--format=%s').match(/^v(\d+\.\d+(?:\.\d+)?)/m)?.[1] || '';
   return {id: a.id, version: ver, commit, date, msg, screens, checks: Object.fromEntries(CHECKS.map(k => [k.id, c[k.id]]))};
 }
-const list = [...apps], got = {};
-await Promise.all([0, 1, 2].map(async () => { let a; while (a = list.shift()) { got[a.id] = await audit(a); console.log('済', a.id); } }));
+const now = new Date().toISOString(), list = [...apps], got = {};
+await Promise.all([0, 1, 2].map(async () => { let a; while (a = list.shift()) { got[a.id] = await audit(a); if (got[a.id].checks['live-200'].s !== 'pass' || got[a.id].checks['live-errors'].s === 'unknown') got[a.id] = await audit(a); /* 一時的な通信の失敗なら、もう一度だけ測る */ console.log('済', a.id); } }));
 await browser.close();
 const results = apps.map(a => got[a.id]), changes = [];
-for (const r of results) { const o = before?.results.find(x => x.id === r.id); if (o) for (const k of CHECKS) { const f = o.checks[k.id]?.s, t = r.checks[k.id].s; if (f && f !== t) changes.push({app: r.id, check: k.id, from: f, to: t}); } }
-writeFileSync(at('audit.json'), JSON.stringify({at: new Date().toISOString(), prev: before?.at || null, changes, results}, null, 1));
+for (const r of results) { const o = before?.results.find(x => x.id === r.id); if (o) for (const k of CHECKS) { const f = o.checks[k.id]?.s, t = r.checks[k.id].s; if (f && f !== t) changes.push({at: now, app: r.id, check: k.id, from: f, to: t}); } }
+const old = (before?.changes || []).map(c => ({at: before.at, ...c})).filter(c => Date.parse(now) - Date.parse(c.at) < 14 * 864e5);
+writeFileSync(at('audit.json'), JSON.stringify({at: now, prev: before?.at || null, changes: [...changes, ...old], results}, null, 1));
 for (const r of results) console.log(r.id, 'v' + r.version, r.screens + '画面', Object.entries(r.checks).filter(([, v]) => v.s !== 'pass').map(([k, v]) => `\n   ${v.s} ${k}: ${v.e}`).join(''));

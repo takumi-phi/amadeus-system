@@ -34,7 +34,7 @@ function overview() {
     const l = CHECKS.filter(c => c.g === g.id).map(c => r.checks[c.id].s), w = worst(l), k = l.filter(s => s === w).length;
     return `<span class="cell ${w}" data-n="${g.name}" title="${LABEL[w]}">${MARK[w]}<small>${w === 'pass' ? LABEL[w] : LABEL[w] + k}</small></span>`; }).join('')}<span class="go" aria-hidden="true">›</span></a>`; }).join('')}</div>
   <p class="key">各欄は、その分野でいちばん悪い状態と件数。未確認は適合に数えない。</p>
-  ${audit.changes.length ? `<h2>前回からの変化</h2><ul class="items">${audit.changes.map(c => `<li>${tag(c.to)}<div><b>${esc(appOf(c.app)?.name)}　${esc(chk(c.check)?.name)}</b><span class="ev">前回は${LABEL[c.from]}</span></div></li>`).join('')}</ul>` : ''}
+  ${audit.changes.length ? `<h2>最近の変化（14日間）</h2><ul class="items">${audit.changes.map(c => `<li>${tag(c.to)}<div><b>${esc(appOf(c.app)?.name)}　${esc(chk(c.check)?.name)}</b><span class="ev">${c.at ? jst(c.at, {month: "numeric", day: "numeric"}) + "　" : ""}前は${LABEL[c.from]}</span></div></li>`).join('')}</ul>` : ''}
   <h2>先に直すもの</h2>${bad.length ? foundList(bad) : '<div class="empty"><b>必須の不適合なし</b></div>'}`;
 }
 function detail(id) {
@@ -52,11 +52,13 @@ function issueRows() {
 }
 const appOpts = (v, any) => (any ? `<option value="">すべてのアプリ</option>` : '') + apps.map(a => `<option value="${a.id}"${a.id === v ? ' selected' : ''}>${esc(a.name)}</option>`).join('');
 const opts = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
-const issues = () => `<div class="top"><h1>ISSUES</h1><button class="primary" data-new="|">課題を追加</button></div>
+// Pages で開いたときは、記録がこの端末にしか残らないことを知らせる
+const localNote = () => store.mode === 'db' || store.mode === 'loading' ? '' : '<p class="lead2">ここでの記録は、このブラウザの中だけに残る。</p>';
+const issues = () => `<div class="top"><h1>ISSUES</h1><button class="primary" data-new="|">課題を追加</button></div>${localNote()}
   <div class="filters"><select id="fApp" aria-label="アプリで絞る">${appOpts(filter.app, true)}</select><select id="fState" aria-label="状態で絞る">${opts({live: '残っているもの', closed: '終わったもの', all: 'すべて'}, filter.state)}</select><input id="fQ" type="search" placeholder="検索" aria-label="課題を検索" value="${esc(filter.q)}"></div><div id="issueRows">${issueRows()}</div>`;
 function release() {
   const l = store.all('releases');
-  return `<div class="top"><h1>RELEASE</h1><button class="primary" data-rel="">判定を始める</button></div><p class="lead2">版を出す前に、機械の監査と実機の確認をそろえて可否を決める。</p>
+  return `<div class="top"><h1>RELEASE</h1><button class="primary" data-rel="">判定を始める</button></div><p class="lead2">版を出す前に、機械の監査と実機の確認をそろえて可否を決める。</p>${localNote()}
   ${l.length ? `<ul class="items">${l.map(r => { const n = r.approved ? 0 : judge(r, resOf(r.app), store.all('issues')).length; return `<li><span class="st ${r.approved ? 'pass' : 'warn'}">${r.approved ? '● 承認済み' : '▲ 判定中'}</span><div><b>${esc(appOf(r.app)?.name || r.app)}　v${esc(r.version)}</b><span class="ev">${r.approved ? '承認 ' + jst(r.approved) : n ? `残り${n}件` : '承認できる'}</span></div><a class="btn2" href="#rel-${esc(r.id)}">開く</a></li>`; }).join('')}</ul>` : '<div class="empty"><b>判定の記録はまだない</b>「判定を始める」でアプリと版を選ぶ。</div>'}`;
 }
 function relView(id) {
@@ -66,11 +68,11 @@ function relView(id) {
   return `<a class="back" href="#release">‹ 判定の一覧へ</a><h1 class="nm">${esc(appOf(r.app)?.name || r.app)}　v${esc(r.version)}</h1>
   <div class="verdict ${lock || !stop.length ? 'ok' : 'ng'}">${lock ? `<b>承認済み</b><br><span class="small muted">${jst(r.approved)}。このときの監査は ${esc(r.auditAt ? jst(r.auditAt) : '記録なし')}</span>` : stop.length ? `<b>まだ出せない（残り${stop.length}件）</b><ul>${stop.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '<b>出せる</b><br><span class="small muted">必須の基準と人の確認がそろった。</span>'}</div>
   <h2>人が確かめること</h2>${MANUAL.map(m => `<label class="tick"><input type="checkbox" id="m-${m.id}" data-man="${m.id}"${r.manual?.[m.id] ? ' checked' : ''}${lock ? ' disabled' : ''}><span>${m.name}${r.manual?.[m.id] ? `<small>${jst(r.manual[m.id])} に確認</small>` : ''}</span></label>`).join('')}
-  ${need.length ? `<h2>基準を満たさない項目</h2>${need.map(c => `<label for="w-${c.id}">${c.name}　${tag(a.checks[c.id].s)}</label><p class="small muted" style="margin:0 0 6px">${esc(a.checks[c.id].e)}</p><input id="w-${c.id}" data-waive="${c.id}" placeholder="例外として通すなら理由を書く" value="${esc(r.waive?.[c.id])}"${lock ? ' disabled' : ''}>`).join('')}` : ''}
+  ${need.length ? `<h2>基準を満たさない項目</h2>${need.map(c => `<label for="w-${c.id}">${c.name}　${tag(a.checks[c.id].s)}</label><p class="small muted near">${esc(a.checks[c.id].e)}</p><input id="w-${c.id}" data-waive="${c.id}" placeholder="例外として通すなら理由を書く" value="${esc(r.waive?.[c.id])}"${lock ? ' disabled' : ''}>`).join('')}` : ''}
   <div class="actions">${lock ? `<button data-reopen="${id}">承認を取り消す</button>` : `<button class="primary" data-ok="${id}"${stop.length ? ' disabled' : ''}>この版を承認する</button>`}<button class="danger" data-delrel="${id}">この記録を削除</button></div>`;
 }
 const standard = () => `<h1>STANDARD</h1><p class="lead2">各アプリの開発メモにある規則をまとめた共通基準。必須を外すと不適合、推奨を外すと注意になる。</p>
-  ${GROUPS.map(g => `<h2>${g.en}　${g.name}</h2><table class="std"><thead><tr><th style="width:26%">基準</th><th>測り方</th><th style="width:64px">区分</th></tr></thead><tbody>${CHECKS.filter(c => c.g === g.id).map(c => `<tr><td><b>${c.name}</b></td><td class="muted">${c.how}</td><td>${c.level === 'must' ? '必須' : '推奨'}</td></tr>`).join('')}</tbody></table>`).join('')}
+  ${GROUPS.map(g => `<h2>${g.en}　${g.name}</h2><table class="std"><thead><tr><th class="w1">基準</th><th>測り方</th><th class="w3">区分</th></tr></thead><tbody>${CHECKS.filter(c => c.g === g.id).map(c => `<tr><td><b>${c.name}</b></td><td class="muted">${c.how}</td><td>${c.level === 'must' ? '必須' : '推奨'}</td></tr>`).join('')}</tbody></table>`).join('')}
   <h2>BACKUP　記録の控え</h2><p class="small muted">課題とリリース判定の保存先：${{db: 'この Artifact のデータベース。同じアカウントの端末で同じ記録が見える', local: 'このブラウザの中だけ', fallback: 'このブラウザの中だけ（データベースにつながらなかった）', loading: '確認中'}[store.mode]}。</p>
   <div class="actions"><button id="bkOut">${window.claude?.use && !downloads ? 'JSONをコピー' : 'JSONを書き出す'}</button><button id="bkIn">JSONから復元</button><input id="bkFile" type="file" accept="application/json,.json" hidden></div>`;
 
@@ -92,7 +94,7 @@ dlg.addEventListener('close', () => { dlg.innerHTML = ''; draw(); });
 const acts = (del, ok) => `<div class="actions"><button type="submit" class="primary">${ok}</button><button type="button" data-close>やめる</button>${del ? `<button type="button" class="danger" data-delissue="${esc(del)}">削除</button>` : ''}</div>`;
 function issueForm(i) {
   dlg.innerHTML = `<form><h2>${i.id ? '課題を編集' : '課題を追加'}</h2><label for="iTitle">内容</label><input id="iTitle" required maxlength="120" value="${esc(i.title)}"><label for="iApp">アプリ</label><select id="iApp">${appOpts(i.app)}</select>
-  <div class="row"><div style="flex:1"><label for="iSev">重さ</label><select id="iSev">${opts(SEV, i.severity)}</select></div><div style="flex:1"><label for="iState">状態</label><select id="iState">${opts(ISSUE, i.status)}</select></div></div><label for="iNote">メモ</label><textarea id="iNote" maxlength="4000">${esc(i.note)}</textarea>${acts(i.id, '保存')}</form>`;
+  <div class="row"><div class="grow"><label for="iSev">重さ</label><select id="iSev">${opts(SEV, i.severity)}</select></div><div class="grow"><label for="iState">状態</label><select id="iState">${opts(ISSUE, i.status)}</select></div></div><label for="iNote">メモ</label><textarea id="iNote" maxlength="4000">${esc(i.note)}</textarea>${acts(i.id, '保存')}</form>`;
   dlg.querySelector('form').onsubmit = async e => {
     e.preventDefault(); const title = $('#iTitle').value.trim(); if (!title) return;
     const rec = {...i, id: i.id || store.newId(), created: i.created || new Date().toISOString(), title, app: $('#iApp').value, severity: $('#iSev').value, status: $('#iState').value, note: $('#iNote').value};

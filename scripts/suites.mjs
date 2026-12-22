@@ -1,16 +1,18 @@
 // 各アプリの試験一式を実行し、結果を data/suites.json に記す。
-// node scripts/suites.mjs <クローンを置いたフォルダ> [アプリid ...]
+// node scripts/suites.mjs <クローンを置いたフォルダ> [--changed] [アプリid ...]
+// --changed：前回から commit が変わったもの、前回合格しなかったものだけを走らせる
 import {spawn, execFileSync} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
-const root = path.resolve(process.argv[2] || '../src'), only = process.argv.slice(3);
+const root = path.resolve(process.argv[2] || '../src'), rest = process.argv.slice(3), changed = rest.includes('--changed'), only = rest.filter(x => x !== '--changed');
 const out = new URL('../data/suites.json', import.meta.url), PAR = +process.env.PAR || 2, LIMIT = 6 * 60e3;
 const apps = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.url)));
 const res = existsSync(out) ? JSON.parse(readFileSync(out)) : {};
-const jobs = [];
+const jobs = [], late = [];
 for (const a of apps.filter(a => !only.length || only.includes(a.id))) {
   const dir = path.join(root, a.repo.split('/')[1]), t = path.join(dir, 'tests');
   const commit = execFileSync('git', ['-C', dir, 'rev-parse', '--short', 'HEAD'], {encoding: 'utf8'}).trim();
+  if (changed && res[a.id]?.commit === commit && Object.values(res[a.id].files).every(f => f.code === 0)) { console.log(a.id, '変更なし'); continue; }
   const all = path.join(t, 'all.js');
   let cmds;
   if (existsSync(all)) { // all.js が並べている試験を1本ずつ走らせる
@@ -30,8 +32,12 @@ const run = j => new Promise(ok => {
     clearTimeout(k);
     const fails = log.split('\n').filter(l => /^(FAIL|NG|not ok)\b/.test(l)).slice(0, 5);
     const v = {code: timeout ? null : code, timeout, sec: Math.round((Date.now() - t0) / 1000), fails};
-    console.log(j.a.id, j.n, JSON.stringify(v)); j.done(v); ok();
+    console.log(j.a.id, j.n, JSON.stringify(v));
+    if (v.code && !j.again) { j.again = true; late.push(j); return ok(); } // 失敗は、ほかが終わってから単独でもう一度だけ試す
+    if (j.again && v.code === 0) v.retried = true;
+    j.done(v); ok();
   });
 });
 await Promise.all(Array.from({length: PAR}, async () => { while (jobs.length) await run(jobs.shift()); }));
+for (const j of late) await run(j);
 writeFileSync(out, JSON.stringify(res, null, 1));

@@ -44,4 +44,5 @@ await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForS
 ok(await p.evaluate(() => JSON.parse(localStorage['amadeus-system.v1']).releases.length === 1), '控えから復元できる');
 await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"x"}')}); await p.waitForSelector('#alert:not([hidden])'); ok(true, '別の JSON は取り込まない');
 ok(!errs.length, '画面のエラー・外部通信なし ' + errs.join(' / '));
+ok(await p.evaluate(() => fetch('https://example.com/').then(() => false, () => true)), 'CSP が外部への通信を止める');
 await b.close(); srv.close(); console.log(bad ? `FAIL ${bad}件` : 'ALL OK'); process.exit(bad ? 1 : 0);

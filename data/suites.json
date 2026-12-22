@@ -162,13 +162,13 @@
   }
  },
  "bio": {
-  "commit": "83f3da0",
-  "at": "2026-12-22T09:31:26.875Z",
+  "commit": "3d4a922",
+  "at": "2026-12-22T23:00:46.220Z",
   "files": {
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 19,
+    "sec": 17,
     "fails": []
    }
   }
@@ -216,8 +216,8 @@
   }
  },
  "ams": {
-  "commit": "b6866ff",
-  "at": "2026-12-22T08:54:21.183Z",
+  "commit": "deb9cec",
+  "at": "2026-12-22T23:00:46.775Z",
   "files": {
    "kurisu-repro": {
     "code": 0,
@@ -226,6 +226,12 @@
     "fails": []
    },
    "view": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "worker": {
     "code": 0,
     "timeout": false,
     "sec": 0,
@@ -282,13 +288,13 @@
   }
  },
  "synthesis": {
-  "commit": "a50fd24",
-  "at": "2026-12-22T09:43:50.329Z",
+  "commit": "a85d417",
+  "at": "2026-12-22T23:01:49.508Z",
   "files": {
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 98,
+    "sec": 81,
     "fails": []
    }
   }

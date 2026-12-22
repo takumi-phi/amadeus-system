@@ -1,0 +1,87 @@
+name: audit
+on:
+  schedule:
+    - cron: '43 20 * * *' # 日本時間 5:43
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      AUDIT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    outputs:
+      sha: ${{ steps.save.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --no-package-lock
+      - run: npx playwright install --with-deps chromium
+      - name: 各アプリを取得する
+        if: env.AUDIT == 'true'
+        run: |
+          mkdir ../src
+          for r in $(node -p "JSON.parse(require('fs').readFileSync('data/apps.json')).map(a => a.repo).join(' ')"); do
+            git clone -q --depth 50 "https://github.com/$r" "../src/${r#*/}"
+          done
+      - name: 変わったアプリを試験する
+        if: env.AUDIT == 'true'
+        run: NODE_PATH="$PWD/node_modules" npm run suites -- ../src --changed
+      - name: 公開版を測る
+        if: env.AUDIT == 'true'
+        run: npm run audit -- ../src
+      - run: npm test
+      - name: 結果を記録する
+        id: save
+        run: |
+          if [ "$AUDIT" = true ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add data/audit.json data/suites.json
+            git commit -m "監査 $(TZ=Asia/Tokyo date +%F)"
+            git pull -q --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+      - run: mkdir site && cp -r index.html manifest.webmanifest css js data icons site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4
+  alert:
+    needs: check
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+      - run: node scripts/alert.mjs
