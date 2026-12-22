@@ -1,0 +1,278 @@
+{
+ "amadeus": {
+  "commit": "3c3bf75",
+  "at": "2026-12-22T08:52:04.170Z",
+  "files": {
+   "build": {
+    "code": 0,
+    "timeout": false,
+    "sec": 26,
+    "fails": []
+   },
+   "editing": {
+    "code": 0,
+    "timeout": false,
+    "sec": 37,
+    "fails": []
+   },
+   "merge": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "news": {
+    "code": 0,
+    "timeout": false,
+    "sec": 3,
+    "fails": []
+   },
+   "memo": {
+    "code": 0,
+    "timeout": false,
+    "sec": 19,
+    "fails": []
+   },
+   "phone": {
+    "code": 0,
+    "timeout": false,
+    "sec": 7,
+    "fails": []
+   },
+   "search": {
+    "code": 0,
+    "timeout": false,
+    "sec": 3,
+    "fails": []
+   },
+   "restore": {
+    "code": 0,
+    "timeout": false,
+    "sec": 9,
+    "fails": []
+   },
+   "tree": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 12,
+    "fails": []
+   }
+  }
+ },
+ "tex": {
+  "commit": "4b393bc",
+  "at": "2026-12-22T08:52:22.025Z",
+  "files": {
+   "folders": {
+    "code": 0,
+    "timeout": false,
+    "sec": 5,
+    "fails": []
+   },
+   "merge": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "editing": {
+    "code": 0,
+    "timeout": false,
+    "sec": 20,
+    "fails": []
+   },
+   "tex": {
+    "code": 0,
+    "timeout": false,
+    "sec": 1,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 13,
+    "fails": []
+   }
+  }
+ },
+ "writing": {
+  "commit": "c264e6e",
+  "at": "2026-12-22T08:52:51.835Z",
+  "files": {
+   "merge": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "editing": {
+    "code": 0,
+    "timeout": false,
+    "sec": 14,
+    "fails": []
+   },
+   "quote": {
+    "code": 0,
+    "timeout": false,
+    "sec": 11,
+    "fails": []
+   },
+   "storage": {
+    "code": 0,
+    "timeout": false,
+    "sec": 5,
+    "fails": []
+   },
+   "text": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 21,
+    "fails": []
+   }
+  }
+ },
+ "bio": {
+  "commit": "f7d4927",
+  "at": "2026-12-22T08:53:09.202Z",
+  "files": {
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 17,
+    "fails": []
+   }
+  }
+ },
+ "lifelog": {
+  "commit": "cdd2b5f",
+  "at": "2026-12-22T08:54:20.860Z",
+  "files": {
+   "life": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "merge": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "phone": {
+    "code": 0,
+    "timeout": false,
+    "sec": 14,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 55,
+    "fails": []
+   },
+   "sync": {
+    "code": 0,
+    "timeout": false,
+    "sec": 2,
+    "fails": []
+   },
+   "worker": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   }
+  }
+ },
+ "ams": {
+  "commit": "b6866ff",
+  "at": "2026-12-22T08:54:21.183Z",
+  "files": {
+   "kurisu-repro": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "view": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   }
+  }
+ },
+ "biblioscope": {
+  "commit": "1c2ff28",
+  "at": "2026-12-22T08:54:45.246Z",
+  "files": {
+   "export": {
+    "code": 0,
+    "timeout": false,
+    "sec": 1,
+    "fails": []
+   },
+   "presets": {
+    "code": 0,
+    "timeout": false,
+    "sec": 5,
+    "fails": []
+   },
+   "restore": {
+    "code": 0,
+    "timeout": false,
+    "sec": 4,
+    "fails": []
+   },
+   "search": {
+    "code": 0,
+    "timeout": false,
+    "sec": 4,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 5,
+    "fails": []
+   },
+   "stats": {
+    "code": 0,
+    "timeout": false,
+    "sec": 1,
+    "fails": []
+   },
+   "sync": {
+    "code": 0,
+    "timeout": false,
+    "sec": 5,
+    "fails": []
+   }
+  }
+ },
+ "synthesis": {
+  "commit": "f03c389",
+  "at": "2026-12-22T08:56:27.348Z",
+  "files": {
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 67,
+    "fails": []
+   }
+  }
+ }
+}

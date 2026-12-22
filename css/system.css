@@ -1,0 +1,67 @@
+/* Amadeus System 固有の分。共通の配色・起動演出は style.css（Amadeus の複製） */
+:root{--ok:#7fb3a6;--warn:#f0a830}
+*{min-width:0}
+input:not([type=checkbox]),select{min-height:44px}
+main{max-width:1080px}
+.tabs{display:flex;gap:4px}
+.tabs a{font-size:12px;letter-spacing:.16em;color:var(--muted);text-decoration:none;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:6px}
+.tabs a:hover{color:var(--fg);border-color:var(--line)}
+.tabs a[aria-current=page]{color:var(--fg);border-color:var(--accent);background:var(--soft)}
+h1{letter-spacing:.3em}h1.nm{letter-spacing:.06em;font-size:24px;margin:0}
+.lead2{color:var(--muted);margin:0 0 18px;font-size:14px}
+.pass{color:var(--ok)}.warn{color:var(--warn)}.fail{color:var(--accent-hi)}.unknown{color:var(--muted)}
+.status.warn{color:var(--accent-hi)}
+
+.tally{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 18px}
+.tally div{display:flex;align-items:baseline;gap:8px}
+.tally b{font-size:34px;font-weight:200;line-height:1.1;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:var(--muted)}
+
+/* 一覧：左の結節点から信号線が各アプリへ伸びる */
+.grid{border-top:1px solid var(--line)}
+.gr{display:grid;grid-template-columns:minmax(210px,1.6fr) repeat(6,minmax(0,1fr)) 24px;align-items:center;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;min-height:62px;position:relative}
+a.gr:hover,a.gr:focus-visible{background:#0b0b0e;outline:none}
+a.gr::before{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--accent);transition:width .25s}
+a.gr::after{content:"";position:absolute;left:16px;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--accent-hi);opacity:.6}
+a.gr:hover::after,a.gr:focus-visible::after{opacity:1;box-shadow:0 0 0 3px var(--soft)}
+.gr.head{min-height:36px;font-size:13px;color:var(--muted)}
+.gr .ap{padding:8px 8px 8px 32px}.gr .ap b{display:block;font-weight:600}.gr .ap small{color:var(--muted);font-size:13px}
+.cell{text-align:center;font-size:15px;display:flex;flex-direction:column;align-items:center;line-height:1.35}
+.cell small{font-size:12px}.gr.head .cell{font-size:13px}
+.go{color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted);margin:10px 0 0}
+
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.items li:last-child{border-bottom:1px solid var(--line)}
+.items b{font-weight:600}.items .ev{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.items .st{font-size:13px;white-space:nowrap}
+.items .btn2{font-size:13px;padding:4px 12px}
+a.btn2,a.btnl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:7px;padding:4px 14px;text-decoration:none;color:var(--fg);font-size:14px}
+a.btnl.primary{background:var(--accent);border-color:var(--accent);font-weight:700}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.back{display:inline-flex;min-height:44px;align-items:center;color:var(--muted);text-decoration:none;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.filters select,.filters input{width:auto;flex:1 1 150px;min-height:44px}
+.tick{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--line);font-weight:400;margin:0;cursor:pointer;padding:6px 0}
+.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.tick small{display:block;color:var(--muted);font-size:13px}
+.empty{border:1px dashed #2a2a31;border-radius:6px;padding:26px 18px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--fg);font-size:17px}
+.verdict{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:16px 0}
+.verdict.ok{border-color:var(--ok)}.verdict.ng{border-color:var(--accent);background:var(--soft)}
+.verdict b{font-size:18px;font-weight:600}.verdict ul{margin:6px 0 0;padding-left:20px;font-size:14px}
+dialog{background:#0b0b0e;color:var(--fg);border:1px solid var(--accent);border-radius:10px;width:min(560px,calc(100vw - 24px));padding:18px;max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{border:0;margin:0 0 6px;padding:0;color:var(--fg);font-size:17px;letter-spacing:.04em}
+.std td,.std th{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top;font-size:14px}
+.std{border-collapse:collapse;width:100%}.std th{font-size:13px;color:var(--muted);font-weight:400}
+@media(max-width:899px){.bar{flex-wrap:wrap;row-gap:4px}.tabs{order:9;flex:1 1 100%}.tabs a{flex:1;padding:0 4px;letter-spacing:.06em}}
+@media(max-width:640px){
+  .gr.head{display:none}
+  .gr{grid-template-columns:repeat(6,minmax(0,1fr));padding:10px 0}
+  .gr .ap{grid-column:1/-1;padding:0 0 6px 32px}.go{display:none}
+  a.gr::before,a.gr::after{top:26px}
+  .cell::before{content:attr(data-n);font-size:12px;color:var(--muted)}
+  .items li{grid-template-columns:64px minmax(0,1fr)}.items li>.btn2,.items li>a.btn2{grid-column:2;justify-self:start}
+  .std thead{display:none}.std tr{display:block;border-top:1px solid var(--line);padding:10px 0}.std td{display:block;border:0;padding:0}
+}

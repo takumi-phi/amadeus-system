@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Amadeus System</title>
+<meta name="claude:search" content="Amadeus の各アプリを束ね、品質を管理する総合プラットフォーム。公開版を測った結果をアプリ×基準の一覧で見て、課題を登録し、版ごとのリリース判定を記録する。黒地に深紅の信号線の画面。品質ダッシュボード、リリースチェックリスト、課題管理。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="System">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/system.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="splash" class="splash" hidden aria-hidden="true">
+  <div class="splash-inner">
+    <svg class="mark" viewBox="0 0 240 80" aria-hidden="true">
+      <path class="ln alt" pathLength="1" d="M4 8 H40 L96 40" />
+      <path class="ln alt" pathLength="1" d="M4 72 H40 L96 40" />
+      <path class="ln main" pathLength="1" d="M4 40 H96" />
+      <path class="ln out" pathLength="1" d="M96 40 H236" />
+      <circle class="node" cx="96" cy="40" r="3.2" />
+      <rect class="corner" x="170" y="36" width="8" height="8" />
+      <path class="corner" d="M120 22 V16 H128 M228 22 V16 H220 M120 58 V64 H128 M228 58 V64 H220" />
+    </svg>
+    <div class="logo">AMADEUS</div>
+    <div class="sub">SYSTEM</div>
+  </div>
+</div>
+<header class="bar">
+  <a href="#overview" class="brand">AMADEUS</a>
+  <span class="status" id="status" role="status" aria-live="polite"></span>
+  <nav class="tabs" id="tabs" aria-label="画面">
+    <a href="#overview">OVERVIEW</a><a href="#issues">ISSUES</a><a href="#release">RELEASE</a><a href="#standard">STANDARD</a>
+  </nav>
+</header>
+<div id="alert" class="alert" role="alert" hidden></div>
+<main id="main"><p class="muted">読み込み中…</p></main>
+<dialog id="dlg"></dialog>
+<noscript><p>JavaScriptを有効にしてください。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,727 @@
+{
+ "at": "2026-12-22T08:56:43.829Z",
+ "prev": null,
+ "changes": [],
+ "results": [
+  {
+   "id": "amadeus",
+   "version": "0.0.10",
+   "commit": "3c3bf75",
+   "date": "2026-12-18T21:16:41+09:00",
+   "msg": "Merge pull request #6 from takumi-phi/claude/project-thread-3aigb2",
+   "screens": 6,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "6画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "6画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "6画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "warn",
+     "e": "3種類：「業界・学会」32px、「中世哲学」32px、「論理学」32px"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'non"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "6画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.0.10"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "10本すべて合格（116秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "tex",
+   "version": "0.2.0",
+   "commit": "4b393bc",
+   "date": "2026-12-22T03:22:16+00:00",
+   "msg": "v0.2.0：文書内フォルダ（OUTLINE）と章のあるクラスに対応",
+   "screens": 3,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "3画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "3画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "3画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "3画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "3画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.2.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "5本すべて合格（39秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "writing",
+   "version": "0.2.1",
+   "commit": "c264e6e",
+   "date": "2026-12-21T08:42:45+00:00",
+   "msg": "過去に引用した書籍の著者・出版社を自動で入れる（v0.2.1）",
+   "screens": 5,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "5画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "5画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "5画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "5画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "5画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.2.1"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "6本すべて合格（51秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "synthesis",
+   "version": "0.9",
+   "commit": "f03c389",
+   "date": "2026-12-22T08:53:32+00:00",
+   "msg": "v0.9: reorder steps in RUN, fixed timer column, experiment-wide note",
+   "screens": 6,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "6画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "6画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "fail",
+     "e": "4か所：expNote 14px、合成ルート 14px、shN 14px、adN 14px"
+    },
+    "dev-tap": {
+     "s": "warn",
+     "e": "9種類：「工程を追加」32px、「選択中の文を定型文に登録」36px、「EDIT」36px、「//stThe mixture wa」40px、「//tlcTLC (hexane/E」40px"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "fail",
+     "e": "CSP の指定なし"
+    },
+    "safe-inline": {
+     "s": "warn",
+     "e": "CSP がないため制限なし"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "6画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "warn",
+     "e": "アプリのコードに版の表示が見つからない"
+    },
+    "care-changelog": {
+     "s": "warn",
+     "e": "CHANGELOG.md なし"
+    },
+    "care-notes": {
+     "s": "warn",
+     "e": "CLAUDE.md なし"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "1本すべて合格（67秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "bio",
+   "version": "0.1.0",
+   "commit": "f7d4927",
+   "date": "2026-12-21T23:17:23+00:00",
+   "msg": "試験を公開版のURLに対しても実行できるようにし、README に公開URLを記載",
+   "screens": 6,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "6画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "6画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "6画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "6画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "fail",
+     "e": "CSP の指定なし"
+    },
+    "safe-inline": {
+     "s": "warn",
+     "e": "CSP がないため制限なし"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "6画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "warn",
+     "e": "不足：manifest、apple-touch-icon"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.1.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "1本すべて合格（17秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "lifelog",
+   "version": "0.2.2",
+   "commit": "cdd2b5f",
+   "date": "2026-12-20T09:28:16+00:00",
+   "msg": "試験：メモの保存を待ってから TIMELINE へ移る（時々落ちるのを防ぐ）",
+   "screens": 5,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "5画面を測定、エラーなし（既知の404：/api/cards）"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "5画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "5画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "5画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "5画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "warn",
+     "e": "アプリのコードに版の表示が見つからない"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "6本すべて合格（71秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "ams",
+   "version": "0.3.1",
+   "commit": "b6866ff",
+   "date": "2026-12-20T11:40:30+00:00",
+   "msg": "「今日の対応なし」の判定を厳しくする（紅莉栖班の追加検証への対応、v0.3.1）",
+   "screens": 1,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "1画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "1画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "1画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "warn",
+     "e": "7種類：「通常3件」36px、「4件以上」36px、「0件」36px、「生成なし」36px、「前回分」36px"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "1画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "warn",
+     "e": "背景 rgb(14, 11, 12)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "warn",
+     "e": "アプリのコードに版の表示が見つからない"
+    },
+    "care-changelog": {
+     "s": "warn",
+     "e": "CHANGELOG.md なし"
+    },
+    "care-notes": {
+     "s": "warn",
+     "e": "CLAUDE.md なし"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "2本すべて合格（0秒）"
+    },
+    "test-ci": {
+     "s": "warn",
+     "e": "試験を走らせる設定なし"
+    }
+   }
+  },
+  {
+   "id": "biblioscope",
+   "version": "0.3.2",
+   "commit": "1c2ff28",
+   "date": "2026-12-18T07:56:56+09:00",
+   "msg": "Merge pull request #12 from takumi-phi/claude/project-thread-juc6t6",
+   "screens": 1,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "1画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "1画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "1画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "warn",
+     "e": "8種類：「書名で検索」33px、「この本を登録」33px、「保存」33px、「メモを保存」40px、「新規に戻る」40px"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; connect-src https://www.googleapis.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "warn",
+     "e": "script-src 'unsafe-inline'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "1画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "warn",
+     "e": "背景 rgb(244, 245, 246)"
+    },
+    "des-splash": {
+     "s": "warn",
+     "e": "起動演出なし"
+    },
+    "des-motion": {
+     "s": "warn",
+     "e": "指定なし"
+    },
+    "des-home": {
+     "s": "warn",
+     "e": "不足：manifest、apple-touch-icon"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.3.2"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "warn",
+     "e": "CLAUDE.md なし"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "7本すべて合格（25秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  }
+ ]
+}

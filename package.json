@@ -1,0 +1,12 @@
+{
+  "name": "amadeus-system",
+  "private": true,
+  "type": "module",
+  "description": "Amadeus System｜総合プラットフォーム。ビルドなしで動く。このファイルは監査と試験用の依存だけを記す。",
+  "scripts": {
+    "audit": "node scripts/audit.mjs",
+    "suites": "node scripts/suites.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}

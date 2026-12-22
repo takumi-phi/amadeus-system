@@ -1,0 +1,47 @@
+// 画面の試験：node tests/smoke.mjs（架空の監査結果ではなく data/ の実物で動かす）
+import http from 'node:http'; import {readFileSync, existsSync} from 'node:fs'; import path from 'node:path'; import {chromium} from 'playwright';
+import {CHECKS, MANUAL} from '../js/standard.js'; import {judge} from '../js/gate.js';
+const ROOT = path.resolve(import.meta.dirname, '..'), T = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json'};
+const srv = http.createServer((q, r) => { const u = new URL(q.url, 'http://x').pathname, f = path.join(ROOT, u === '/' ? 'index.html' : u); if (!f.startsWith(ROOT) || !existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', T[path.extname(f)] || 'text/plain'); r.end(readFileSync(f)); });
+await new Promise(r => srv.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${srv.address().port}/`;
+let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
+
+// 判定の規則
+const good = {version: '1.0.0', checks: Object.fromEntries(CHECKS.map(c => [c.id, {s: 'pass', e: ''}]))}, man = Object.fromEntries(MANUAL.map(m => [m.id, 'x'])), rel = {app: 'a', version: '1.0.0', manual: man, waive: {}};
+const mod = (id, s) => ({...good, checks: {...good.checks, [id]: {s, e: ''}}});
+ok(judge(rel, good, []).length === 0, 'すべてそろえば出せる');
+ok(judge(rel, mod('safe-csp', 'fail'), []).length === 1, '必須の不適合で止まる');
+ok(judge(rel, mod('test-suite', 'unknown'), []).length === 1, '必須の未確認でも止まる');
+ok(judge(rel, mod('des-bg', 'warn'), []).length === 0, '推奨の注意では止めない');
+ok(judge({...rel, waive: {'safe-csp': '試作のため'}}, mod('safe-csp', 'fail'), []).length === 0, '理由を書けば例外として通る');
+ok(judge({...rel, waive: {'safe-csp': '  '}}, mod('safe-csp', 'fail'), []).length === 1, '空白だけの理由では通らない');
+ok(judge({...rel, version: '1.1.0'}, good, []).length === 1, '監査した版と違えば止まる');
+ok(judge(rel, null, []).length === 1, '監査がなければ止まる');
+ok(judge(rel, good, [{app: 'a', severity: 'high', status: 'open', title: 't'}]).length === 1 && judge(rel, good, [{app: 'a', severity: 'high', status: 'done'}]).length === 0, '重大な課題が残れば止まる');
+
+const b = await chromium.launch(), ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true}), p = await ctx.newPage(), errs = [];
+p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('request', q => { if (!q.url().startsWith(url) && !/^(blob|data):/.test(q.url())) errs.push('外部 ' + q.url()); });
+await p.goto(url); ok(await p.isVisible('#splash'), '起動演出が出る'); await p.locator('#splash').click(); await p.waitForSelector('#splash', {state: 'hidden'});
+ok(await p.locator('a.gr').count() === 8, 'アプリが8本並ぶ');
+const fit = async n => { for (const w of [320, 390, 720, 1280]) { await p.setViewportSize({width: w, height: 844}); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) ok(false, `${n} 幅${w}で${o}pxはみ出す`); } await p.setViewportSize({width: 390, height: 844});
+  const m = await p.evaluate(() => [...document.querySelectorAll('button,.tabs a,input:not([type=checkbox]):not([hidden]),select,textarea')].filter(e => e.offsetHeight && (e.offsetHeight < 43.5 || /INPUT|SELECT|TEXTAREA/.test(e.tagName) && parseFloat(getComputedStyle(e).fontSize) < 16)).map(e => e.id || e.textContent)); ok(!m.length, `${n}：はみ出しなし・44px・16px ${m}`); };
+await fit('OVERVIEW');
+await p.locator('a.gr').nth(3).click(); await p.waitForSelector('h1.nm'); await fit('アプリ詳細');
+await p.locator('[data-new]').first().click(); await fit('課題の小窓'); await p.fill('#iTitle', '<img src=x onerror=alert(1)>試験課題'); await p.fill('#iNote', 'メモ'); await p.locator('dialog [type=submit]').click(); await p.waitForSelector('dialog', {state: 'hidden'});
+ok(await p.locator('[data-edit]').count() >= 1, '監査結果に課題が結びつく');
+await p.goto(url + '#issues'); await p.waitForSelector('#fQ'); ok((await p.textContent('#issueRows')).includes('<img src=x'), '記号は文字のまま表示される'); await fit('ISSUES');
+await p.fill('#fQ', 'ない言葉'); ok((await p.textContent('#issueRows')).includes('条件に合う課題なし'), '検索で絞れる'); await p.fill('#fQ', '');
+await p.reload(); await p.waitForSelector('#issueRows li'); ok(true, '読み直しても課題が残る');
+await p.goto(url + '#release'); await p.locator('[data-rel]').click(); await p.selectOption('#rApp', 'tex'); ok(/^\d/.test(await p.inputValue('#rVer')), '監査した版が入る'); await p.locator('dialog [type=submit]').click(); await p.waitForSelector('.verdict');
+ok(await p.locator('[data-ok]').isDisabled(), '確認前は承認できない'); await fit('判定');
+for (const m of MANUAL) await p.locator('#m-' + m.id).click(); await p.waitForTimeout(300);
+ok(await p.evaluate(n => document.querySelectorAll('[data-man]:checked').length === n, MANUAL.length), '続けて押しても確認が消えない');
+for (const w of await p.locator('[data-waive]').all()) { await w.fill('試験'); await w.blur(); } await p.waitForTimeout(300);
+await p.locator('[data-ok]').click(); await p.waitForSelector('[data-reopen]'); ok((await p.textContent('.verdict')).includes('承認済み'), '承認を記録できる');
+await p.goto(url + '#standard'); await p.waitForSelector('#bkOut'); await fit('STANDARD');
+const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bkOut')]), file = await dl.path();
+await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#bkFile', {state: 'attached'}); await p.waitForTimeout(200); await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: readFileSync(file)}); await p.waitForFunction(() => document.querySelector('#status').textContent.includes('2件'));
+ok(await p.evaluate(() => JSON.parse(localStorage['amadeus-system.v1']).releases.length === 1), '控えから復元できる');
+await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"x"}')}); await p.waitForSelector('#alert:not([hidden])'); ok(true, '別の JSON は取り込まない');
+ok(!errs.length, '画面のエラー・外部通信なし ' + errs.join(' / '));
+await b.close(); srv.close(); console.log(bad ? `FAIL ${bad}件` : 'ALL OK'); process.exit(bad ? 1 : 0);
