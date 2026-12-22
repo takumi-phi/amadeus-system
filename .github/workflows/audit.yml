@@ -22,8 +22,8 @@ jobs:
     outputs:
       sha: ${{ steps.save.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund --no-package-lock
@@ -67,7 +67,7 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ needs.check.outputs.sha }}
       - run: mkdir site && cp -r index.html manifest.webmanifest css js data icons site/
@@ -81,7 +81,7 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ needs.check.outputs.sha }}
       - run: node scripts/alert.mjs

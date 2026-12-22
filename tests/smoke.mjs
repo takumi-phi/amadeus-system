@@ -28,19 +28,19 @@ const fit = async n => { for (const w of [320, 390, 720, 1280]) { await p.setVie
 await fit('OVERVIEW');
 await p.locator('a.gr').nth(3).click(); await p.waitForSelector('h1.nm'); await fit('アプリ詳細');
 await p.locator('[data-new]').first().click(); await fit('課題の小窓'); await p.fill('#iTitle', '<img src=x onerror=alert(1)>試験課題'); await p.fill('#iNote', 'メモ'); await p.locator('dialog [type=submit]').click(); await p.waitForSelector('dialog', {state: 'hidden'});
-ok(await p.locator('[data-edit]').count() >= 1, '監査結果に課題が結びつく');
+ok(await p.locator('[data-edit]').first().waitFor({timeout: 5000}).then(() => true, () => false), '監査結果に課題が結びつく');
 await p.goto(url + '#issues'); await p.waitForSelector('#fQ'); ok((await p.textContent('#issueRows')).includes('<img src=x'), '記号は文字のまま表示される'); await fit('ISSUES');
 await p.fill('#fQ', 'ない言葉'); ok((await p.textContent('#issueRows')).includes('条件に合う課題なし'), '検索で絞れる'); await p.fill('#fQ', '');
 await p.reload(); await p.waitForSelector('#issueRows li'); ok(true, '読み直しても課題が残る');
 await p.goto(url + '#release'); await p.locator('[data-rel]').click(); await p.selectOption('#rApp', 'tex'); ok(/^\d/.test(await p.inputValue('#rVer')), '監査した版が入る'); await p.locator('dialog [type=submit]').click(); await p.waitForSelector('.verdict');
 ok(await p.locator('[data-ok]').isDisabled(), '確認前は承認できない'); await fit('判定');
-for (const m of MANUAL) await p.locator('#m-' + m.id).click(); await p.waitForTimeout(300);
-ok(await p.evaluate(n => document.querySelectorAll('[data-man]:checked').length === n, MANUAL.length), '続けて押しても確認が消えない');
-for (const w of await p.locator('[data-waive]').all()) { await w.fill('試験'); await w.blur(); } await p.waitForTimeout(300);
+for (const m of MANUAL) await p.locator('#m-' + m.id).click();
+ok(await p.waitForFunction(n => Object.values(JSON.parse(localStorage['amadeus-system.v1']).releases[0].manual).filter(Boolean).length === n && document.querySelectorAll('[data-man]:checked').length === n, MANUAL.length, {timeout: 5000}).then(() => true, () => false), '続けて押しても確認が消えない');
+for (const w of await p.locator('[data-waive]').all()) { await w.fill('試験'); await w.blur(); }
 await p.locator('[data-ok]').click(); await p.waitForSelector('[data-reopen]'); ok((await p.textContent('.verdict')).includes('承認済み'), '承認を記録できる');
 await p.goto(url + '#standard'); await p.waitForSelector('#bkOut'); await fit('STANDARD');
 const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bkOut')]), file = await dl.path();
-await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#bkFile', {state: 'attached'}); await p.waitForTimeout(200); await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: readFileSync(file)}); await p.waitForFunction(() => document.querySelector('#status').textContent.includes('2件'));
+await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#bkFile', {state: 'attached'}); await p.waitForFunction(() => document.querySelector('#main').textContent.includes('このブラウザの中だけ')); await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: readFileSync(file)}); await p.waitForFunction(() => document.querySelector('#status').textContent.includes('2件'));
 ok(await p.evaluate(() => JSON.parse(localStorage['amadeus-system.v1']).releases.length === 1), '控えから復元できる');
 await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"x"}')}); await p.waitForSelector('#alert:not([hidden])'); ok(true, '別の JSON は取り込まない');
 ok(!errs.length, '画面のエラー・外部通信なし ' + errs.join(' / '));
