@@ -106,7 +106,7 @@ async function audit(a) {
   }
   for (const k of CHECKS) if (!c[k.id]) c[k.id] = {s: 'unknown', e: '公開版を開けず、測れなかった'};
   const [commit, date, msg] = git('log', '-1', '--format=%h%x09%cI%x09%s').split('\t');
-  const ver = shown || pkg.version || log?.match(/v(\d+\.\d+\.\d+)/)?.[1] || msg.match(/^v(\d+\.\d+(?:\.\d+)?)/)?.[1] || '';
+  const ver = shown || pkg.version || log?.match(/v(\d+\.\d+\.\d+)/)?.[1] || git('log', '-30', '--format=%s').match(/^v(\d+\.\d+(?:\.\d+)?)/m)?.[1] || '';
   return {id: a.id, version: ver, commit, date, msg, screens, checks: Object.fromEntries(CHECKS.map(k => [k.id, c[k.id]]))};
 }
 const list = [...apps], got = {};

@@ -66,13 +66,19 @@
   }
  },
  "tex": {
-  "commit": "4b393bc",
-  "at": "2026-12-22T08:52:22.025Z",
+  "commit": "56daa07",
+  "at": "2026-12-22T09:31:07.833Z",
   "files": {
-   "folders": {
+   "editing": {
     "code": 0,
     "timeout": false,
-    "sec": 5,
+    "sec": 20,
+    "fails": []
+   },
+   "editor": {
+    "code": 0,
+    "timeout": false,
+    "sec": 21,
     "fails": []
    },
    "merge": {
@@ -81,10 +87,22 @@
     "sec": 0,
     "fails": []
    },
-   "editing": {
+   "folders": {
     "code": 0,
     "timeout": false,
-    "sec": 20,
+    "sec": 5,
+    "fails": []
+   },
+   "slides": {
+    "code": 0,
+    "timeout": false,
+    "sec": 5,
+    "fails": []
+   },
+   "source": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
     "fails": []
    },
    "tex": {
@@ -96,7 +114,7 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 13,
+    "sec": 14,
     "fails": []
    }
   }
@@ -144,13 +162,13 @@
   }
  },
  "bio": {
-  "commit": "f7d4927",
-  "at": "2026-12-22T08:53:09.202Z",
+  "commit": "83f3da0",
+  "at": "2026-12-22T09:31:26.875Z",
   "files": {
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 17,
+    "sec": 19,
     "fails": []
    }
   }
@@ -264,13 +282,13 @@
   }
  },
  "synthesis": {
-  "commit": "f03c389",
-  "at": "2026-12-22T08:56:27.348Z",
+  "commit": "a50fd24",
+  "at": "2026-12-22T09:43:50.329Z",
   "files": {
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 67,
+    "sec": 98,
     "fails": []
    }
   }

@@ -1,7 +1,26 @@
 {
- "at": "2026-12-22T08:56:43.829Z",
- "prev": null,
- "changes": [],
+ "at": "2026-12-22T09:44:50.356Z",
+ "prev": "2026-12-22T08:56:43.829Z",
+ "changes": [
+  {
+   "app": "synthesis",
+   "check": "dev-input",
+   "from": "fail",
+   "to": "pass"
+  },
+  {
+   "app": "synthesis",
+   "check": "safe-csp",
+   "from": "fail",
+   "to": "pass"
+  },
+  {
+   "app": "bio",
+   "check": "safe-csp",
+   "from": "fail",
+   "to": "pass"
+  }
+ ],
  "results": [
   {
    "id": "amadeus",
@@ -95,10 +114,10 @@
   },
   {
    "id": "tex",
-   "version": "0.2.0",
-   "commit": "4b393bc",
-   "date": "2026-12-22T03:22:16+00:00",
-   "msg": "v0.2.0：文書内フォルダ（OUTLINE）と章のあるクラスに対応",
+   "version": "0.4.0",
+   "commit": "56daa07",
+   "date": "2026-12-22T08:54:51+00:00",
+   "msg": "v0.4.0：学会発表スライドのひな形と、beamer のスライド表示を加える",
    "screens": 3,
    "checks": {
     "live-200": {
@@ -159,7 +178,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.0"
+     "e": "v0.4.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -175,7 +194,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "5本すべて合格（39秒）"
+     "e": "8本すべて合格（66秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -275,10 +294,10 @@
   },
   {
    "id": "synthesis",
-   "version": "0.9",
-   "commit": "f03c389",
-   "date": "2026-12-22T08:53:32+00:00",
-   "msg": "v0.9: reorder steps in RUN, fixed timer column, experiment-wide note",
+   "version": "0.9.3",
+   "commit": "a50fd24",
+   "date": "2026-12-22T09:42:12+00:00",
+   "msg": "v0.9.3: 16px route text field, check every input's real size",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -298,24 +317,24 @@
      "e": "6画面を測定、はみ出しなし"
     },
     "dev-input": {
-     "s": "fail",
-     "e": "4か所：expNote 14px、合成ルート 14px、shN 14px、adN 14px"
+     "s": "pass",
+     "e": "6画面を測定、すべて16px以上"
     },
     "dev-tap": {
      "s": "warn",
-     "e": "9種類：「工程を追加」32px、「選択中の文を定型文に登録」36px、「EDIT」36px、「//stThe mixture wa」40px、「//tlcTLC (hexane/E」40px"
+     "e": "10種類：「✓ ここまで完了」32px、「工程を追加」32px、「選択中の文を定型文に登録」36px、「EDIT」36px、「//stThe mixture wa」40px"
     },
     "dev-zoom": {
      "s": "pass",
      "e": "width=device-width, initial-scale=1, viewport-fit=cover"
     },
     "safe-csp": {
-     "s": "fail",
-     "e": "CSP の指定なし"
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'"
     },
     "safe-inline": {
      "s": "warn",
-     "e": "CSP がないため制限なし"
+     "e": "script-src 'unsafe-inline'"
     },
     "safe-net": {
      "s": "pass",
@@ -355,7 +374,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（67秒）"
+     "e": "1本すべて合格（98秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -365,10 +384,10 @@
   },
   {
    "id": "bio",
-   "version": "0.1.0",
-   "commit": "f7d4927",
-   "date": "2026-12-21T23:17:23+00:00",
-   "msg": "試験を公開版のURLに対しても実行できるようにし、README に公開URLを記載",
+   "version": "0.1.1",
+   "commit": "83f3da0",
+   "date": "2026-12-22T09:25:49+00:00",
+   "msg": "v0.1.1: CSP で外部への通信を禁止する",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -400,12 +419,12 @@
      "e": "width=device-width, initial-scale=1, viewport-fit=cover"
     },
     "safe-csp": {
-     "s": "fail",
-     "e": "CSP の指定なし"
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'"
     },
     "safe-inline": {
      "s": "warn",
-     "e": "CSP がないため制限なし"
+     "e": "script-src 'unsafe-inline'"
     },
     "safe-net": {
      "s": "pass",
@@ -429,7 +448,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.1.0"
+     "e": "v0.1.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -445,7 +464,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（17秒）"
+     "e": "1本すべて合格（19秒）"
     },
     "test-ci": {
      "s": "pass",
