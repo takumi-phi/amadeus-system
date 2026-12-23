@@ -22,7 +22,7 @@ ok(judge(rel, good, [{app: 'a', severity: 'high', status: 'open', title: 't'}]).
 const b = await chromium.launch(), ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true}), p = await ctx.newPage(), errs = [];
 p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('request', q => { if (!q.url().startsWith(url) && !/^(blob|data):/.test(q.url())) errs.push('外部 ' + q.url()); });
 await p.goto(url); ok(await p.isVisible('#splash'), '起動演出が出る'); await p.locator('#splash').click(); await p.waitForSelector('#splash', {state: 'hidden'});
-ok(await p.locator('a.gr').count() === 8, 'アプリが8本並ぶ');
+ok(await p.locator('a.gr').count() === JSON.parse(readFileSync(path.join(ROOT, 'data/audit.json'))).results.length, '監査したアプリがすべて並ぶ');
 const fit = async n => { for (const w of [320, 390, 720, 1280]) { await p.setViewportSize({width: w, height: 844}); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) ok(false, `${n} 幅${w}で${o}pxはみ出す`); } await p.setViewportSize({width: 390, height: 844});
   const m = await p.evaluate(() => [...document.querySelectorAll('button,.tabs a,input:not([type=checkbox]):not([hidden]),select,textarea')].filter(e => e.offsetHeight && (e.offsetHeight < 43.5 || /INPUT|SELECT|TEXTAREA/.test(e.tagName) && parseFloat(getComputedStyle(e).fontSize) < 16)).map(e => e.id || e.textContent)); ok(!m.length, `${n}：はみ出しなし・44px・16px ${m}`); };
 await fit('OVERVIEW');
