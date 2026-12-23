@@ -1,7 +1,14 @@
 {
- "at": "2026-12-23T03:35:57.680Z",
- "prev": "2026-12-22T23:06:46.908Z",
+ "at": "2026-12-23T15:50:43.461Z",
+ "prev": "2026-12-23T03:35:57.680Z",
  "changes": [
+  {
+   "at": "2026-12-23T15:50:43.461Z",
+   "app": "lifelog",
+   "check": "care-version",
+   "from": "warn",
+   "to": "pass"
+  },
   {
    "at": "2026-12-22T09:44:50.356Z",
    "app": "synthesis",
@@ -297,10 +304,10 @@
   },
   {
    "id": "synthesis",
-   "version": "0.10.1",
-   "commit": "a85d417",
-   "date": "2026-12-22T11:40:53Z",
-   "msg": "v0.10.1: colour the path actually taken in FLOW",
+   "version": "0.12",
+   "commit": "9d6d728",
+   "date": "2026-12-23T15:40:51Z",
+   "msg": "v0.12: FLOW as a full tab, reorder BOARD cards",
    "screens": 7,
    "checks": {
     "live-200": {
@@ -377,7 +384,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（81秒）"
+     "e": "1本すべて合格（71秒）。smoke は1回失敗し、再実行で合格"
     },
     "test-ci": {
      "s": "pass",
@@ -477,10 +484,10 @@
   },
   {
    "id": "lifelog",
-   "version": "0.2.2",
-   "commit": "cdd2b5f",
-   "date": "2026-12-20T09:28:16Z",
-   "msg": "試験：メモの保存を待ってから TIMELINE へ移る（時々落ちるのを防ぐ）",
+   "version": "0.4.1",
+   "commit": "746b71c",
+   "date": "2026-12-23T15:42:18Z",
+   "msg": "v0.4.1：更新のとき姉妹アプリのオフライン用の写しを消さない",
    "screens": 5,
    "checks": {
     "live-200": {
@@ -540,8 +547,8 @@
      "e": "manifest とアイコンあり"
     },
     "care-version": {
-     "s": "warn",
-     "e": "アプリのコードに版の表示が見つからない"
+     "s": "pass",
+     "e": "v0.4.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -557,7 +564,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "6本すべて合格（71秒）"
+     "e": "6本すべて合格（72秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -567,10 +574,10 @@
   },
   {
    "id": "ams",
-   "version": "0.4.1",
-   "commit": "deb9cec",
-   "date": "2026-12-22T15:50:02Z",
-   "msg": "③に社長室への入口を追加（v0.4.1）",
+   "version": "0.4.2",
+   "commit": "1326c1a",
+   "date": "2026-12-23T14:35:45Z",
+   "msg": "403 のとき見直す設定の名前を表示する（v0.4.2）",
    "screens": 1,
    "checks": {
     "live-200": {
@@ -738,6 +745,96 @@
     "test-suite": {
      "s": "pass",
      "e": "7本すべて合格（25秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "pomodoro",
+   "version": "0.1.0",
+   "commit": "25023c5",
+   "date": "2026-12-23T15:17:29Z",
+   "msg": "Amadeus Pomodoro v0.1.0: 集中と休憩を刻む時計",
+   "screens": 4,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "4画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "4画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "4画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "4画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "4画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.1.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "4本すべて合格（75秒）"
     },
     "test-ci": {
      "s": "pass",
