@@ -27,6 +27,8 @@ const fit = async n => { for (const w of [320, 390, 720, 1280]) { await p.setVie
   const m = await p.evaluate(() => [...document.querySelectorAll('button,.tabs a,input:not([type=checkbox]):not([hidden]),select,textarea')].filter(e => e.offsetHeight && (e.offsetHeight < 43.5 || /INPUT|SELECT|TEXTAREA/.test(e.tagName) && parseFloat(getComputedStyle(e).fontSize) < 16)).map(e => e.id || e.textContent)); ok(!m.length, `${n}：はみ出しなし・44px・16px ${m}`); };
 await fit('OVERVIEW');
 await p.locator('a.gr').nth(3).click(); await p.waitForSelector('h1.nm'); await fit('アプリ詳細');
+const ask = new URL(await p.locator('a', {hasText: '改善を依頼'}).getAttribute('href')); ok(ask.origin + ask.pathname === 'https://github.com/takumi-phi/amadeus-system/issues/new' && ask.searchParams.get('title').startsWith('[改善][synthesis]') && /版：v\d/.test(ask.searchParams.get('body')), '改善の依頼にアプリと版が入る');
+await p.goto(url + '#app-tex'); await p.waitForFunction(() => document.querySelector('h1.nm')?.textContent.includes('TeX')); ok(await p.locator('a', {hasText: '改善を依頼'}).count() === 0, '対象外のアプリには依頼ボタンを出さない'); await p.goto(url + '#app-synthesis'); await p.waitForFunction(() => document.querySelector('h1.nm')?.textContent.includes('Synthesis'));
 await p.locator('[data-new]').first().click(); await fit('課題の小窓'); await p.fill('#iTitle', '<img src=x onerror=alert(1)>試験課題'); await p.fill('#iNote', 'メモ'); await p.locator('dialog [type=submit]').click(); await p.waitForSelector('dialog', {state: 'hidden'});
 ok(await p.locator('[data-edit]').first().waitFor({timeout: 5000}).then(() => true, () => false), '監査結果に課題が結びつく');
 await p.goto(url + '#issues'); await p.waitForSelector('#fQ'); ok((await p.textContent('#issueRows')).includes('<img src=x'), '記号は文字のまま表示される'); await fit('ISSUES');

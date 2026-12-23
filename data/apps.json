@@ -2,8 +2,8 @@
 {"id":"amadeus","name":"Amadeus","role":"論文執筆支援","repo":"takumi-phi/amadeus","url":"https://takumi-phi.github.io/amadeus/","allow":["https://raw.githubusercontent.com/"],"accent":"#b3122e"},
 {"id":"tex","name":"Amadeus TeX","role":"LaTeXエディタ","repo":"takumi-phi/amadeus-tex","url":"https://takumi-phi.github.io/amadeus-tex/","allow":[],"accent":"#b3122e"},
 {"id":"writing","name":"Amadeus Writing","role":"断章集と随筆","repo":"takumi-phi/amadeus-writing","url":"https://takumi-phi.github.io/amadeus-writing/","allow":[],"accent":"#b3122e"},
-{"id":"synthesis","name":"Amadeus Synthesis","role":"合成実験の記録","repo":"takumi-phi/amadeus-synthesis","url":"https://takumi-phi.github.io/amadeus-synthesis/","allow":[],"accent":"#b3122e"},
-{"id":"bio","name":"Amadeus Bio","role":"心拍と睡眠の記録","repo":"takumi-phi/amadeus-bio","url":"https://takumi-phi.github.io/amadeus-bio/","allow":[],"accent":"#b3122e"},
+{"id":"synthesis","improve":true,"name":"Amadeus Synthesis","role":"合成実験の記録","repo":"takumi-phi/amadeus-synthesis","url":"https://takumi-phi.github.io/amadeus-synthesis/","allow":[],"accent":"#b3122e"},
+{"id":"bio","improve":true,"name":"Amadeus Bio","role":"心拍と睡眠の記録","repo":"takumi-phi/amadeus-bio","url":"https://takumi-phi.github.io/amadeus-bio/","allow":[],"accent":"#b3122e"},
 {"id":"lifelog","name":"Amadeus Life Log","role":"生活の記憶","repo":"takumi-phi/amadeus-lifelog","url":"https://takumi-phi.github.io/amadeus-lifelog/","allow":[],"known404":["/api/cards"],"accent":"#b8730f"},
 {"id":"ams","name":"AMS","role":"社長室ホーム（試作）","repo":"takumi-phi/amadeus-ams","url":"https://takumi-phi.github.io/amadeus-ams/","allow":[],"accent":"#8E2339"},
 {"id":"biblioscope","name":"Biblioscope","role":"点検読書メモ","repo":"takumi-phi/biblioscope","url":"https://takumi-phi.github.io/biblioscope/","allow":["https://www.googleapis.com/"],"accent":"#a64a24"}

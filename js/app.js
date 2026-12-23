@@ -20,6 +20,21 @@ async function save(fn, done) { try { await fn(); say(done); return true; } catc
 const openBtn = (app, check) => { const i = issueFor(app, check); return i ? `<button class="btn2" data-edit="${esc(i.id)}">${ISSUE[i.status]}の課題</button>` : `<button class="btn2" data-new="${app}|${check}">課題にする</button>`; };
 const foundList = list => `<ul class="items">${list.map(x => `<li>${tag(x.s)}<div><b>${x.app ? esc(appOf(x.app).name) + '　' : ''}${esc(chk(x.id).name)}</b><span class="ev">${esc(x.e)}</span></div>${x.s === 'pass' ? '' : openBtn(x.on, x.id)}</li>`).join('')}</ul>`;
 
+// 改善の依頼は GitHub の Issue に書く。公開されるので、書いてはいけないことを本文の先頭で知らせる
+const REPO = 'takumi-phi/amadeus-system';
+const askUrl = (a, r) => `https://github.com/${REPO}/issues/new?` + new URLSearchParams({title: `[改善][${a.id}] `, body: `<!-- この依頼は誰でも読めます。実験の内容、健康、職場、個人の情報は書かないでください -->
+
+### どの画面で
+
+
+### 困ったこと・こうしてほしいこと
+
+
+---
+アプリ：${a.name}
+版：${r?.version ? 'v' + r.version : '不明'}（${r?.commit || '不明'}）
+`});
+const askBtn = (a, r) => a.improve ? `<a class="btnl" href="${esc(askUrl(a, r))}" target="_blank" rel="noopener">改善を依頼</a>` : '';
 function overview() {
   if (!audit) return '<div class="empty"><b>監査結果がない</b>npm run audit を実行すると、ここに一覧が出る。</div>';
   const n = {pass: 0, warn: 0, fail: 0, unknown: 0};
@@ -41,7 +56,8 @@ function detail(id) {
   const a = appOf(id), r = resOf(id); if (!a) return overview();
   const iss = store.all('issues').filter(i => i.app === id && !closed(i));
   return `<a class="back" href="#overview">‹ 一覧へ</a><div class="top"><div><h1 class="nm">${esc(a.name)}</h1><p class="lead2">${esc(a.role)}${r?.version ? '　v' + esc(r.version) : ''}</p></div>
-  <div class="row"><a class="btnl primary" href="${esc(a.url)}" target="_blank" rel="noopener">アプリを開く</a><a class="btnl" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">GitHub</a><button data-rel="${id}">リリース判定</button></div></div>
+  <div class="row"><a class="btnl primary" href="${esc(a.url)}" target="_blank" rel="noopener">アプリを開く</a>${askBtn(a, r)}<a class="btnl" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">GitHub</a><button data-rel="${id}">リリース判定</button></div></div>
+  ${a.improve ? `<p class="small muted">改善の依頼は GitHub に投稿され、誰でも読める。実験の内容、健康、職場、個人の情報は書かない。　<a href="https://github.com/${REPO}/issues?q=${encodeURIComponent(`is:issue "[${a.id}]" in:title`)}" target="_blank" rel="noopener">依頼の一覧</a></p>` : ''}
   ${r ? `<p class="small muted">最新のコミット ${esc(r.commit)}（${jst(r.date)}）${esc(r.msg)}</p>${iss.length ? `<h2>残っている課題</h2>${issueList(iss)}` : ''}
   ${GROUPS.map(g => `<h2>${g.en}　${g.name}</h2>${foundList(CHECKS.filter(c => c.g === g.id).map(c => ({on: id, id: c.id, ...r.checks[c.id]})).sort((x, y) => RANK[y.s] - RANK[x.s]))}`).join('')}` : '<div class="empty"><b>まだ監査していない</b></div>'}`;
 }

@@ -39,6 +39,14 @@ npm test                         # このアプリ自身の試験
 
 Artifact に載せるときは、`index.html` の CSP の行を外す（Claude 側の機能を止めないため）。
 
+## 改善の依頼
+
+対象は `data/apps.json` で `"improve": true` のアプリ。手順の正本は `docs/improve.md`。
+
+1. アプリ詳細の「改善を依頼」から、このリポジトリに Issue を書く（公開される）
+2. 毎晩の巡回で Claude が修正し、アプリのリポジトリにプルリクエストを出す
+3. 所有者が Merge すると公開版に反映される
+
 ## 測れる範囲
 
 - 端末の項目は、Chromium で幅390pxと320pxにして測る。Safari の実機ではない。実機の確認は RELEASE で人が行う。
