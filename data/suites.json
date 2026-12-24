@@ -66,19 +66,19 @@
   }
  },
  "tex": {
-  "commit": "56daa07",
-  "at": "2026-12-22T09:31:07.833Z",
+  "commit": "148fb4f",
+  "at": "2026-12-24T21:18:16.094Z",
   "files": {
-   "editing": {
-    "code": 0,
-    "timeout": false,
-    "sec": 20,
-    "fails": []
-   },
    "editor": {
     "code": 0,
     "timeout": false,
-    "sec": 21,
+    "sec": 12,
+    "fails": []
+   },
+   "editing": {
+    "code": 0,
+    "timeout": false,
+    "sec": 13,
     "fails": []
    },
    "merge": {
@@ -90,13 +90,13 @@
    "folders": {
     "code": 0,
     "timeout": false,
-    "sec": 5,
+    "sec": 4,
     "fails": []
    },
    "slides": {
     "code": 0,
     "timeout": false,
-    "sec": 5,
+    "sec": 4,
     "fails": []
    },
    "source": {
@@ -114,25 +114,31 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 14,
+    "sec": 11,
     "fails": []
    }
   }
  },
  "writing": {
-  "commit": "c264e6e",
-  "at": "2026-12-22T08:52:51.835Z",
+  "commit": "ea6a6ee",
+  "at": "2026-12-24T21:18:51.133Z",
   "files": {
+   "editing": {
+    "code": 0,
+    "timeout": false,
+    "sec": 11,
+    "fails": []
+   },
    "merge": {
     "code": 0,
     "timeout": false,
     "sec": 0,
     "fails": []
    },
-   "editing": {
+   "flow": {
     "code": 0,
     "timeout": false,
-    "sec": 14,
+    "sec": 6,
     "fails": []
    },
    "quote": {
@@ -141,16 +147,28 @@
     "sec": 11,
     "fails": []
    },
+   "reading": {
+    "code": 0,
+    "timeout": false,
+    "sec": 11,
+    "fails": []
+   },
    "storage": {
     "code": 0,
     "timeout": false,
-    "sec": 5,
+    "sec": 4,
     "fails": []
    },
    "text": {
     "code": 0,
     "timeout": false,
     "sec": 0,
+    "fails": []
+   },
+   "tree": {
+    "code": 0,
+    "timeout": false,
+    "sec": 5,
     "fails": []
    },
    "smoke": {
@@ -162,8 +180,8 @@
   }
  },
  "bio": {
-  "commit": "3d4a922",
-  "at": "2026-12-22T23:00:46.220Z",
+  "commit": "fa92e4c",
+  "at": "2026-12-24T21:19:08.230Z",
   "files": {
    "smoke": {
     "code": 0,
@@ -174,8 +192,8 @@
   }
  },
  "lifelog": {
-  "commit": "746b71c",
-  "at": "2026-12-23T15:48:20.520Z",
+  "commit": "f1d7173",
+  "at": "2026-12-24T21:20:13.315Z",
   "files": {
    "life": {
     "code": 0,
@@ -192,34 +210,40 @@
    "phone": {
     "code": 0,
     "timeout": false,
-    "sec": 13,
-    "fails": []
-   },
-   "smoke": {
-    "code": 0,
-    "timeout": false,
-    "sec": 56,
+    "sec": 10,
     "fails": []
    },
    "sync": {
     "code": 0,
     "timeout": false,
-    "sec": 2,
+    "sec": 1,
     "fails": []
    },
    "worker": {
     "code": 0,
     "timeout": false,
-    "sec": 1,
+    "sec": 0,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 55,
     "fails": []
    }
   }
  },
  "ams": {
-  "commit": "1326c1a",
-  "at": "2026-12-23T15:48:21.079Z",
+  "commit": "9e7fd3e",
+  "at": "2026-12-24T21:20:12.535Z",
   "files": {
    "kurisu-repro": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "sw": {
     "code": 0,
     "timeout": false,
     "sec": 0,
@@ -288,15 +312,14 @@
   }
  },
  "synthesis": {
-  "commit": "9d6d728",
-  "at": "2026-12-23T15:50:42.863Z",
+  "commit": "348db8b",
+  "at": "2026-12-24T21:20:10.767Z",
   "files": {
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 71,
-    "fails": [],
-    "retried": true
+    "sec": 88,
+    "fails": []
    }
   }
  },
