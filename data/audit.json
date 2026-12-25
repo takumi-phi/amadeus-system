@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T21:20:13.740Z",
- "prev": "2026-12-23T21:18:16.782Z",
+ "at": "2026-12-25T21:18:49.794Z",
+ "prev": "2026-12-24T21:20:13.740Z",
  "changes": [
   {
    "at": "2026-12-23T15:50:43.461Z",
@@ -34,10 +34,10 @@
  "results": [
   {
    "id": "amadeus",
-   "version": "0.0.10",
-   "commit": "3c3bf75",
-   "date": "2026-12-18T21:16:41+09:00",
-   "msg": "Merge pull request #6 from takumi-phi/claude/project-thread-3aigb2",
+   "version": "0.0.11",
+   "commit": "275fb6b",
+   "date": "2026-12-25T07:24:01+09:00",
+   "msg": "Merge pull request #7 from takumi-phi/claude/project-thread-4phusd",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -62,7 +62,7 @@
     },
     "dev-tap": {
      "s": "warn",
-     "e": "6種類：「宗教哲学」32px、「認識論」32px、「形而上学」32px、「業界・学会」32px、「中世哲学」32px"
+     "e": "4種類：「宗教哲学」32px、「認識論」32px、「形而上学」32px、「業界・学会」32px"
     },
     "dev-zoom": {
      "s": "pass",
@@ -98,7 +98,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.0.10"
+     "e": "v0.0.11"
     },
     "care-changelog": {
      "s": "pass",
@@ -114,7 +114,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "10本すべて合格（116秒）"
+     "e": "10本すべて合格（102秒）"
     },
     "test-ci": {
      "s": "pass",
