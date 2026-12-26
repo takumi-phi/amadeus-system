@@ -1,7 +1,21 @@
 {
- "at": "2026-12-26T11:18:54.900Z",
- "prev": "2026-12-26T11:03:43.772Z",
+ "at": "2026-12-26T14:18:30.363Z",
+ "prev": "2026-12-26T11:18:54.900Z",
  "changes": [
+  {
+   "at": "2026-12-26T14:18:30.363Z",
+   "app": "training",
+   "check": "live-200",
+   "from": "unknown",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-26T14:18:30.363Z",
+   "app": "training",
+   "check": "live-sync",
+   "from": "unknown",
+   "to": "pass"
+  },
   {
    "at": "2026-12-26T11:00:45.036Z",
    "app": "synthesis",
@@ -69,10 +83,10 @@
  "results": [
   {
    "id": "amadeus",
-   "version": "0.0.13",
-   "commit": "8b959a2",
-   "date": "2026-12-26T11:16:01Z",
-   "msg": "NEWS の【応用案】を要約と分けて表示する（v0.0.13）",
+   "version": "0.0.14",
+   "commit": "acc63f4",
+   "date": "2026-12-26T14:08:28Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -133,7 +147,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.0.13"
+     "e": "v0.0.14"
     },
     "care-changelog": {
      "s": "pass",
@@ -149,7 +163,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "10本すべて合格（104秒）"
+     "e": "10本すべて合格（101秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -163,10 +177,10 @@
   },
   {
    "id": "tex",
-   "version": "0.5.0",
-   "commit": "1c478c0",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "明るい表示を追加する（v0.5.0）",
+   "version": "0.5.1",
+   "commit": "400ae2d",
+   "date": "2026-12-26T14:08:32Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 3,
    "checks": {
     "live-200": {
@@ -227,7 +241,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.5.0"
+     "e": "v0.5.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -243,7 +257,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "8本すべて合格（53秒）"
+     "e": "8本すべて合格（44秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -257,10 +271,10 @@
   },
   {
    "id": "writing",
-   "version": "0.6.0",
-   "commit": "c1c52b8",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "明るい表示を追加する（v0.6.0）",
+   "version": "0.6.1",
+   "commit": "eb6fd7b",
+   "date": "2026-12-26T14:08:32Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -321,7 +335,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.6.0"
+     "e": "v0.6.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -337,7 +351,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "9本すべて合格（72秒）"
+     "e": "9本すべて合格（69秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -351,10 +365,10 @@
   },
   {
    "id": "synthesis",
-   "version": "0.16.1",
-   "commit": "11fe720",
-   "date": "2026-12-26T10:56:06Z",
-   "msg": "v0.16.1: 44px以上のボタン・版の表示・試験の直しを取り込む",
+   "version": "0.16.2",
+   "commit": "0ac3a1a",
+   "date": "2026-12-26T14:08:30Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 8,
    "checks": {
     "live-200": {
@@ -415,7 +429,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.16.1"
+     "e": "v0.16.2"
     },
     "care-changelog": {
      "s": "pass",
@@ -431,7 +445,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（89秒）"
+     "e": "1本すべて合格（88秒）。smoke は1回失敗し、再実行で合格"
     },
     "test-ci": {
      "s": "pass",
@@ -445,10 +459,10 @@
   },
   {
    "id": "bio",
-   "version": "0.2.1",
-   "commit": "cfc6bb8",
-   "date": "2026-12-26T10:56:06Z",
-   "msg": "v0.2.1: ホーム画面用のアイコンと名前を取り込む",
+   "version": "0.2.2",
+   "commit": "fa6c3b4",
+   "date": "2026-12-26T14:08:28Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -509,7 +523,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.1"
+     "e": "v0.2.2"
     },
     "care-changelog": {
      "s": "pass",
@@ -539,10 +553,10 @@
   },
   {
    "id": "lifelog",
-   "version": "0.5.0",
-   "commit": "cf778a6",
-   "date": "2026-12-26T10:26:38Z",
-   "msg": "明るい表示を追加する（v0.5.0）",
+   "version": "0.5.1",
+   "commit": "49329a7",
+   "date": "2026-12-26T14:08:30Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 5,
    "checks": {
     "live-200": {
@@ -603,7 +617,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.5.0"
+     "e": "v0.5.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -619,7 +633,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "6本すべて合格（71秒）"
+     "e": "6本すべて合格（67秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -633,10 +647,10 @@
   },
   {
    "id": "ams",
-   "version": "0.5.0",
-   "commit": "ba7ff83",
-   "date": "2026-12-26T10:26:38Z",
-   "msg": "明るい表示を追加する（v0.5.0）",
+   "version": "0.5.1",
+   "commit": "919eade",
+   "date": "2026-12-26T14:08:28Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 1,
    "checks": {
     "live-200": {
@@ -821,10 +835,10 @@
   },
   {
    "id": "pomodoro",
-   "version": "0.2.0",
-   "commit": "5cde84e",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "Amadeus Pomodoro v0.2.0: 明るい表示を追加する",
+   "version": "0.2.1",
+   "commit": "f78ecb0",
+   "date": "2026-12-26T14:08:30Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 4,
    "checks": {
     "live-200": {
@@ -885,7 +899,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.0"
+     "e": "v0.2.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -901,7 +915,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（76秒）"
+     "e": "4本すべて合格（75秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -915,24 +929,23 @@
   },
   {
    "id": "training",
-   "local": true,
-   "version": "0.2.0",
-   "commit": "c171043",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "Amadeus Training v0.2.0: 明るい表示を追加する",
+   "version": "0.2.1",
+   "commit": "83e274a",
+   "date": "2026-12-26T14:08:32Z",
+   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
    "screens": 10,
    "checks": {
     "live-200": {
-     "s": "unknown",
-     "e": "公開前（HTTP 404）。ほかの項目は main を手元で起動して測った"
+     "s": "pass",
+     "e": "HTTP 200"
     },
     "live-errors": {
      "s": "pass",
      "e": "10画面を測定、エラーなし"
     },
     "live-sync": {
-     "s": "unknown",
-     "e": "公開前"
+     "s": "pass",
+     "e": "main と一致"
     },
     "dev-overflow": {
      "s": "pass",
@@ -980,7 +993,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.0"
+     "e": "v0.2.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -996,7 +1009,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（27秒）"
+     "e": "4本すべて合格（26秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -1011,10 +1024,10 @@
   {
    "id": "asts",
    "local": true,
-   "version": "0.3.0",
-   "commit": "1d4e971",
-   "date": "2026-12-26T10:26:38Z",
-   "msg": "明るい表示を追加する（0.3.0）",
+   "version": "0.5.0",
+   "commit": "7f8ec7c",
+   "date": "2026-12-26T14:08:28Z",
+   "msg": "Notionの読めない行だけを外して残りを表示する。明るさの切り替えは共通の処理に移す（0.5.0）",
    "screens": 5,
    "checks": {
     "live-200": {
@@ -1075,7 +1088,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.3.0"
+     "e": "v0.5.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -1091,7 +1104,101 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "3本すべて合格（3秒）"
+     "e": "3本すべて合格（4秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
+    }
+   }
+  },
+  {
+   "id": "library",
+   "version": "0.1.0",
+   "commit": "05b7656",
+   "date": "2026-12-26T13:58:26Z",
+   "msg": "Amadeus Library v0.1.0: 蔵書の管理・関連付け・バーコード登録",
+   "screens": 4,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "4画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "4画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "4画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "4画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://api.openbd.jp "
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "4画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.1.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "4本すべて合格（28秒）"
     },
     "test-ci": {
      "s": "pass",
