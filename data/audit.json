@@ -1,6 +1,6 @@
 {
- "at": "2026-12-26T15:51:11.496Z",
- "prev": "2026-12-26T14:34:54.809Z",
+ "at": "2026-12-26T16:05:33.530Z",
+ "prev": "2026-12-26T15:51:11.496Z",
  "changes": [
   {
    "at": "2026-12-26T14:18:30.363Z",
@@ -271,10 +271,10 @@
   },
   {
    "id": "writing",
-   "version": "0.7.0",
-   "commit": "63d570e",
-   "date": "2026-12-26T14:45:49Z",
-   "msg": "オフライン起動と、GitHub 非公開リポジトリへの自動保存（v0.7.0）",
+   "version": "0.7.2",
+   "commit": "fecc573",
+   "date": "2026-12-27T01:02:55+09:00",
+   "msg": "Merge pull request #2 from takumi-phi/claude/sync-fix",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -335,7 +335,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.7.0"
+     "e": "v0.7.2"
     },
     "care-changelog": {
      "s": "pass",
@@ -351,7 +351,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "11本すべて合格（86秒）"
+     "e": "11本すべて合格（88秒）"
     },
     "test-ci": {
      "s": "pass",
