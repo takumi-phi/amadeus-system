@@ -409,19 +409,25 @@
   }
  },
  "library": {
-  "commit": "05b7656",
-  "at": "2026-12-26T14:16:55.336Z",
+  "commit": "fb67a22",
+  "at": "2026-12-26T14:34:54.411Z",
   "files": {
    "barcode": {
     "code": 0,
     "timeout": false,
-    "sec": 8,
+    "sec": 6,
     "fails": []
    },
    "merge": {
     "code": 0,
     "timeout": false,
     "sec": 0,
+    "fails": []
+   },
+   "collect": {
+    "code": 0,
+    "timeout": false,
+    "sec": 7,
     "fails": []
    },
    "phone": {
@@ -433,7 +439,7 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 14,
+    "sec": 13,
     "fails": []
    }
   }

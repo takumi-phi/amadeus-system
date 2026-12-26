@@ -1,6 +1,6 @@
 {
- "at": "2026-12-26T14:27:21.839Z",
- "prev": "2026-12-26T14:18:30.363Z",
+ "at": "2026-12-26T14:34:54.809Z",
+ "prev": "2026-12-26T14:27:21.839Z",
  "changes": [
   {
    "at": "2026-12-26T14:18:30.363Z",
@@ -1118,10 +1118,10 @@
   },
   {
    "id": "library",
-   "version": "0.1.0",
-   "commit": "05b7656",
-   "date": "2026-12-26T13:58:26Z",
-   "msg": "Amadeus Library v0.1.0: 蔵書の管理・関連付け・バーコード登録",
+   "version": "0.2.0",
+   "commit": "fb67a22",
+   "date": "2026-12-26T14:27:56Z",
+   "msg": "Amadeus Library v0.2.0: 自動で集める・書影・手元にない関連書・明るい表示",
    "screens": 4,
    "checks": {
     "live-200": {
@@ -1154,7 +1154,7 @@
     },
     "safe-csp": {
      "s": "pass",
-     "e": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://api.openbd.jp "
+     "e": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: https://cover.openbd.jp https://covers.openlibrary.org https://"
     },
     "safe-inline": {
      "s": "pass",
@@ -1182,7 +1182,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.1.0"
+     "e": "v0.2.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -1198,7 +1198,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（28秒）"
+     "e": "5本すべて合格（32秒）"
     },
     "test-ci": {
      "s": "pass",
