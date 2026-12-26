@@ -3,6 +3,7 @@
 *{min-width:0}
 input:not([type=checkbox]),select{min-height:44px}
 main{max-width:1080px}
+.brand{white-space:nowrap}.brand .org{color:var(--muted)}
 .tabs{display:flex;gap:4px}
 .tabs a{font-size:12px;letter-spacing:.16em;color:var(--muted);text-decoration:none;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:6px}
 .tabs a:hover{color:var(--fg);border-color:var(--line)}
@@ -57,6 +58,7 @@ dialog h2{border:0;margin:0 0 6px;padding:0;color:var(--fg);font-size:17px;lette
 .std{border-collapse:collapse;width:100%}.std th{font-size:13px;color:var(--muted);font-weight:400}
 @media(max-width:899px){.bar{flex-wrap:wrap;row-gap:4px}.tabs{order:9;flex:1 1 100%}.tabs a{flex:1;padding:0 4px;letter-spacing:.06em}}
 @media(max-width:640px){
+  .brand{font-size:14px;letter-spacing:.14em}   /* 右の通知の場所を空ける */
   .gr.head{display:none}
   .gr{grid-template-columns:repeat(6,minmax(0,1fr));padding:10px 0}
   .gr .ap{grid-column:1/-1;padding:0 0 6px 32px}.go{display:none}
