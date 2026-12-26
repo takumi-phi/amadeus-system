@@ -19,7 +19,7 @@ async function audit(a) {
   const src = git('ls-files').split('\n').filter(f => /^(index\.html|js\/.*\.js|css\/.*\.css)$/.test(f)).map(file).join('\n');
 
   // ---- 公開版を iPhone 相当で開く ----
-  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, locale: 'ja-JP', timezoneId: 'Asia/Tokyo', serviceWorkers: 'block'});
+  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, locale: 'ja-JP', timezoneId: 'Asia/Tokyo', serviceWorkers: 'block', colorScheme: 'dark'});
   const p = await ctx.newPage(), errs = new Set, ext = new Set, origin = new URL(a.url).origin;
   p.on('pageerror', e => errs.add(e.message.slice(0, 140)));
   p.on('console', m => { if (m.type() !== 'error') return; if ((a.known404 || []).some(x => m.location().url.includes(x))) known++; else errs.add(m.text().slice(0, 140)); });

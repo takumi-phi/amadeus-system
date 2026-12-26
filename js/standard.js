@@ -19,7 +19,7 @@ export const CHECKS = [
   {id: 'safe-csp', g: 'safe', level: 'must', name: 'CSPがある', how: 'Content-Security-Policy で通信先を絞っていること'},
   {id: 'safe-inline', g: 'safe', level: 'should', name: 'CSPが緩くない', how: 'script-src に unsafe-inline・unsafe-eval・* がないこと'},
   {id: 'safe-net', g: 'safe', level: 'must', name: '想定外の通信なし', how: '起動して各画面へ移る間、許可した先以外へ通信しないこと'},
-  {id: 'des-bg', g: 'design', level: 'should', name: '共通の黒地', how: '背景色が #000 であること'},
+  {id: 'des-bg', g: 'design', level: 'should', name: '共通の黒地', how: '暗い表示で背景色が #000 であること'},
   {id: 'des-splash', g: 'design', level: 'should', name: '起動演出 A-UI-01', how: '共通の起動演出（.splash と .mark）を持つこと'},
   {id: 'des-motion', g: 'design', level: 'should', name: '動きを減らす設定に従う', how: 'prefers-reduced-motion の指定があること'},
   {id: 'des-home', g: 'design', level: 'should', name: 'ホーム画面用の設定', how: 'manifest と apple-touch-icon があり、画像が実在すること'},
