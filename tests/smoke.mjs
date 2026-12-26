@@ -1,6 +1,6 @@
 // 画面の試験：node tests/smoke.mjs（架空の監査結果ではなく data/ の実物で動かす）
 import http from 'node:http'; import {readFileSync, existsSync} from 'node:fs'; import path from 'node:path'; import {chromium} from 'playwright';
-import {CHECKS, MANUAL} from '../js/standard.js'; import {judge} from '../js/gate.js';
+import {CHECKS, MANUAL} from '../js/standard.js'; import {judge} from '../js/gate.js'; import {ciVerdict} from '../scripts/ci.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..'), T = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json'};
 const srv = http.createServer((q, r) => { const u = new URL(q.url, 'http://x').pathname, f = path.join(ROOT, u === '/' ? 'index.html' : u); if (!f.startsWith(ROOT) || !existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', T[path.extname(f)] || 'text/plain'); r.end(readFileSync(f)); });
 await new Promise(r => srv.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${srv.address().port}/`;
@@ -18,6 +18,13 @@ ok(judge({...rel, waive: {'safe-csp': '  '}}, mod('safe-csp', 'fail'), []).lengt
 ok(judge({...rel, version: '1.1.0'}, good, []).length === 1, '監査した版と違えば止まる');
 ok(judge(rel, null, []).length === 1, '監査がなければ止まる');
 ok(judge(rel, good, [{app: 'a', severity: 'high', status: 'open', title: 't'}]).length === 1 && judge(rel, good, [{app: 'a', severity: 'high', status: 'done'}]).length === 0, '重大な課題が残れば止まる');
+
+// 自動試験の結果の読み方
+const W = ['.github/workflows/test.yml'], run = (id, conclusion, o = {}) => ({id, path: W[0], status: 'completed', conclusion, ...o});
+ok(ciVerdict([run(1, 'success')], W)[0] === true, '自動試験：合格');
+ok(ciVerdict([run(1, 'failure')], W)[0] === false && ciVerdict([run(2, 'failure'), run(1, 'success')], W)[0] === false && ciVerdict([run(1, 'failure'), run(2, 'success')], W)[0] === true, '自動試験：新しいほうの結果で決める');
+ok(ciVerdict([], W)[0] === null && ciVerdict([run(1, null, {status: 'in_progress'})], W)[0] === null && ciVerdict([run(1, 'cancelled')], W)[0] === null, '自動試験：未実行・実行中・中止は合格に数えない');
+ok(ciVerdict([run(1, 'success', {path: 'dynamic/pages/pages-build-deployment'})], W)[0] === null, '自動試験：配信の成功を試験の合格と取り違えない');
 
 const b = await chromium.launch(), ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true}), p = await ctx.newPage(), errs = [];
 p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('request', q => { if (!q.url().startsWith(url) && !/^(blob|data):/.test(q.url())) errs.push('外部 ' + q.url()); });

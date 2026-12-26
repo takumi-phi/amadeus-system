@@ -40,6 +40,8 @@ jobs:
         run: NODE_PATH="$PWD/node_modules" npm run suites -- ../src --changed
       - name: 公開版を測る
         if: env.AUDIT == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }} # 各アプリの自動試験の結果を読む
         run: npm run audit -- ../src
       - run: npm test
       - name: 結果を記録する

@@ -181,6 +181,8 @@ const json = async f => { const r = await fetch(f, {cache: 'no-cache'}); if (!r.
 splash();
 try {
   [apps, audit] = await Promise.all([json('data/apps.json'), json('data/audit.json').catch(() => null)]);
+  // 基準を足した直後は、前の監査にその項目がない。未確認として扱う
+  for (const r of audit?.results || []) for (const c of CHECKS) r.checks[c.id] ??= {s: 'unknown', e: '次の監査で測る'};
   draw(true);
   await store.open(refresh);
   if (store.mode === 'fallback') alertBar('データベースにつながらない。課題と判定はこのブラウザの中だけに保存する。');

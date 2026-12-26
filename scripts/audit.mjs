@@ -6,6 +6,7 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {CHECKS} from '../js/standard.js';
+import {ciRuns, ciVerdict} from './ci.mjs';
 const root = path.resolve(process.argv[2] || '../src');
 const at = f => new URL('../data/' + f, import.meta.url), load = f => existsSync(at(f)) ? JSON.parse(readFileSync(at(f))) : null;
 const apps = load('apps.json'), suites = load('suites.json') || {}, before = load('audit.json');
@@ -113,6 +114,8 @@ async function audit(a) {
   put('care-readme', !!file('README.md'), file('README.md') ? 'README.md あり' : 'README.md なし');
   const wf = git('ls-files', '.github/workflows').split('\n').filter(f => /\.ya?ml$/.test(f)).filter(f => /tests?\/|npm (run )?test/.test(file(f)));
   put('test-ci', !!wf.length, wf.length ? wf.join('、') : '試験を走らせる設定なし');
+  if (!wf.length) put('test-green', null, '自動試験の設定がない');
+  else try { put('test-green', ...ciVerdict(await ciRuns(a.repo, git('rev-parse', 'HEAD')), wf)); } catch (e) { put('test-green', null, `結果を取得できなかった（${e.message}）`); }
   const s = suites[a.id], head = git('rev-parse', '--short', 'HEAD');
   if (!s) put('test-suite', null, '試験を実行していない');
   else if (s.commit !== head) put('test-suite', null, `最新版（${head}）では未実行。前回は ${s.commit}`);

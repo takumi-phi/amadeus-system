@@ -29,6 +29,7 @@ export const CHECKS = [
   {id: 'care-readme', g: 'care', level: 'must', name: 'READMEがある', how: 'README.md があること'},
   {id: 'test-suite', g: 'test', level: 'must', name: '試験がすべて合格', how: 'アプリ自身の試験一式を実行し、終了コードが0であること'},
   {id: 'test-ci', g: 'test', level: 'should', name: '自動試験の設定', how: 'GitHub Actions が push か PR で試験を走らせる設定があること'},
+  {id: 'test-green', g: 'test', level: 'must', name: 'GitHubの自動試験が合格', how: 'main の最新コミットで走った自動試験が、すべて合格していること'},
 ];
 // 機械では確かめられず、人が見る項目
 export const MANUAL = [
