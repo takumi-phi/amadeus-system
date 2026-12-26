@@ -1,5 +1,9 @@
 # 変更履歴
 
+## v0.6.4（2026-12-26）
+
+- Amadeus Library v0.2.0 に合わせ、許可する通信先に Open Library と書影の配信元（openBD・Open Library・archive.org・Google Books）を追加
+
 ## v0.6.3（2026-12-26）
 
 - Amadeus AOLS を監査の対象に追加
