@@ -21,7 +21,10 @@ for (const a of apps.filter(a => !only.length || only.includes(a.id))) {
     const src = readFileSync(all, 'utf8'), names = readdirSync(t).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
     cmds = names.filter(n => new RegExp(`['"]${n}['"]`).test(src)).map(n => [n, [path.join('tests', n + '.js')]]);
   } else if (existsSync(path.join(t, 'smoke.js'))) cmds = [['smoke', ['tests/smoke.js']]];
-  else cmds = readdirSync(t).flatMap(f => f.endsWith('.test.js') ? [[f.replace('.test.js', ''), ['--test', 'tests/' + f]]] : f === 'smoke.mjs' ? [['smoke', ['tests/smoke.mjs']]] : []);
+  else { // *.test.js のすべてと、package.json の test に書かれた .mjs
+    const pkg = path.join(dir, 'package.json'), script = existsSync(pkg) ? JSON.parse(readFileSync(pkg)).scripts?.test || '' : '';
+    cmds = readdirSync(t).flatMap(f => f.endsWith('.test.js') ? [[f.replace('.test.js', ''), ['--test', 'tests/' + f]]] : f.endsWith('.mjs') && script.includes('tests/' + f) ? [[f.replace('.mjs', ''), ['tests/' + f]]] : []);
+  }
   if (!cmds.length) { console.log(a.id, '試験が見つからない'); continue; }
   const r = {commit, at: '', files: {}};
   let left = cmds.length;
