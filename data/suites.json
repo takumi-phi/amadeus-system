@@ -1,18 +1,18 @@
 {
  "amadeus": {
-  "commit": "275fb6b",
-  "at": "2026-12-25T21:18:49.302Z",
+  "commit": "a544e04",
+  "at": "2026-12-26T10:53:58.018Z",
   "files": {
    "build": {
     "code": 0,
     "timeout": false,
-    "sec": 24,
+    "sec": 27,
     "fails": []
    },
    "editing": {
     "code": 0,
     "timeout": false,
-    "sec": 28,
+    "sec": 35,
     "fails": []
    },
    "merge": {
@@ -30,7 +30,7 @@
    "phone": {
     "code": 0,
     "timeout": false,
-    "sec": 7,
+    "sec": 6,
     "fails": []
    },
    "memo": {
@@ -42,7 +42,7 @@
    "search": {
     "code": 0,
     "timeout": false,
-    "sec": 2,
+    "sec": 3,
     "fails": []
    },
    "restore": {
@@ -66,8 +66,8 @@
   }
  },
  "tex": {
-  "commit": "148fb4f",
-  "at": "2026-12-24T21:18:16.094Z",
+  "commit": "1c478c0",
+  "at": "2026-12-26T10:54:25.575Z",
   "files": {
    "editor": {
     "code": 0,
@@ -78,7 +78,7 @@
    "editing": {
     "code": 0,
     "timeout": false,
-    "sec": 13,
+    "sec": 20,
     "fails": []
    },
    "merge": {
@@ -96,7 +96,7 @@
    "slides": {
     "code": 0,
     "timeout": false,
-    "sec": 4,
+    "sec": 5,
     "fails": []
    },
    "source": {
@@ -120,13 +120,13 @@
   }
  },
  "writing": {
-  "commit": "ea6a6ee",
-  "at": "2026-12-24T21:18:51.133Z",
+  "commit": "c1c52b8",
+  "at": "2026-12-26T10:55:02.455Z",
   "files": {
-   "editing": {
+   "flow": {
     "code": 0,
     "timeout": false,
-    "sec": 11,
+    "sec": 6,
     "fails": []
    },
    "merge": {
@@ -135,10 +135,10 @@
     "sec": 0,
     "fails": []
    },
-   "flow": {
+   "editing": {
     "code": 0,
     "timeout": false,
-    "sec": 6,
+    "sec": 14,
     "fails": []
    },
    "quote": {
@@ -150,7 +150,7 @@
    "reading": {
     "code": 0,
     "timeout": false,
-    "sec": 11,
+    "sec": 12,
     "fails": []
    },
    "storage": {
@@ -174,26 +174,26 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 21,
+    "sec": 20,
     "fails": []
    }
   }
  },
  "bio": {
-  "commit": "fa92e4c",
-  "at": "2026-12-24T21:19:08.230Z",
+  "commit": "cfc6bb8",
+  "at": "2026-12-26T10:58:51.368Z",
   "files": {
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 17,
+    "sec": 18,
     "fails": []
    }
   }
  },
  "lifelog": {
-  "commit": "f1d7173",
-  "at": "2026-12-24T21:20:13.315Z",
+  "commit": "cf778a6",
+  "at": "2026-12-26T10:56:29.906Z",
   "files": {
    "life": {
     "code": 0,
@@ -210,13 +210,13 @@
    "phone": {
     "code": 0,
     "timeout": false,
-    "sec": 10,
+    "sec": 13,
     "fails": []
    },
    "sync": {
     "code": 0,
     "timeout": false,
-    "sec": 1,
+    "sec": 2,
     "fails": []
    },
    "worker": {
@@ -228,14 +228,14 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 55,
+    "sec": 56,
     "fails": []
    }
   }
  },
  "ams": {
-  "commit": "9e7fd3e",
-  "at": "2026-12-24T21:20:12.535Z",
+  "commit": "ba7ff83",
+  "at": "2026-12-26T10:56:26.872Z",
   "files": {
    "kurisu-repro": {
     "code": 0,
@@ -312,20 +312,20 @@
   }
  },
  "synthesis": {
-  "commit": "348db8b",
-  "at": "2026-12-24T21:20:10.767Z",
+  "commit": "11fe720",
+  "at": "2026-12-26T11:00:03.075Z",
   "files": {
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 88,
+    "sec": 89,
     "fails": []
    }
   }
  },
  "pomodoro": {
-  "commit": "25023c5",
-  "at": "2026-12-23T15:49:32.020Z",
+  "commit": "5cde84e",
+  "at": "2026-12-26T10:57:40.001Z",
   "files": {
    "merge": {
     "code": 0,
@@ -348,7 +348,61 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 69,
+    "sec": 70,
+    "fails": []
+   }
+  }
+ },
+ "asts": {
+  "commit": "1d4e971",
+  "at": "2026-12-26T10:52:47.413Z",
+  "files": {
+   "engine": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "live": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 3,
+    "fails": []
+   }
+  }
+ },
+ "training": {
+  "commit": "c171043",
+  "at": "2026-12-26T10:52:54.991Z",
+  "files": {
+   "merge": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "lift": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "phone": {
+    "code": 0,
+    "timeout": false,
+    "sec": 8,
+    "fails": []
+   },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 19,
     "fails": []
    }
   }

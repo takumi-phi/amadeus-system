@@ -45,7 +45,7 @@ function overview() {
   <p class="lead2">${ngApps ? `${apps.length}本のうち${ngApps}本に、必須の基準を満たさない項目がある。` : `${apps.length}本とも、必須の基準に不適合はない。`}監査 ${jst(audit.at)}</p>
   <div class="tally">${['fail', 'unknown', 'warn', 'pass'].map(k => `<div><b class="${k}">${n[k]}</b><span>${LABEL[k]}</span></div>`).join('')}</div>
   <div class="grid"><div class="gr head"><span class="ap">アプリ</span>${GROUPS.map(g => `<span class="cell">${g.name}</span>`).join('')}<span></span></div>
-  ${audit.results.map(r => { const a = appOf(r.id); return `<a class="gr" href="#app-${r.id}"><span class="ap"><b>${esc(a.name)}</b><small>${esc(a.role)}${r.version ? '　v' + esc(r.version) : ''}</small></span>${GROUPS.map(g => {
+  ${audit.results.map(r => { const a = appOf(r.id); return `<a class="gr" href="#app-${r.id}"><span class="ap"><b>${esc(a.name)}</b><small>${esc(a.role)}${r.version ? '　v' + esc(r.version) : ''}${r.local ? '　公開前' : ''}</small></span>${GROUPS.map(g => {
     const l = CHECKS.filter(c => c.g === g.id).map(c => r.checks[c.id].s), w = worst(l), k = l.filter(s => s === w).length;
     return `<span class="cell ${w}" data-n="${g.name}" title="${LABEL[w]}">${MARK[w]}<small>${w === 'pass' ? LABEL[w] : LABEL[w] + k}</small></span>`; }).join('')}<span class="go" aria-hidden="true">›</span></a>`; }).join('')}</div>
   <p class="key">各欄は、その分野でいちばん悪い状態と件数。未確認は適合に数えない。</p>
@@ -56,8 +56,9 @@ function detail(id) {
   const a = appOf(id), r = resOf(id); if (!a) return overview();
   const iss = store.all('issues').filter(i => i.app === id && !closed(i));
   return `<a class="back" href="#overview">‹ 一覧へ</a><div class="top"><div><h1 class="nm">${esc(a.name)}</h1><p class="lead2">${esc(a.role)}${r?.version ? '　v' + esc(r.version) : ''}</p></div>
-  <div class="row"><a class="btnl primary" href="${esc(a.url)}" target="_blank" rel="noopener">アプリを開く</a>${askBtn(a, r)}<a class="btnl" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">GitHub</a><button data-rel="${id}">リリース判定</button></div></div>
+  <div class="row">${r?.local ? '' : `<a class="btnl primary" href="${esc(a.url)}" target="_blank" rel="noopener">アプリを開く</a>`}${askBtn(a, r)}<a class="btnl" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">GitHub</a><button data-rel="${id}">リリース判定</button></div></div>
   ${a.improve ? `<p class="small muted">改善の依頼は GitHub に投稿され、誰でも読める。実験の内容、健康、職場、個人の情報は書かない。　<a href="https://github.com/${REPO}/issues?q=${encodeURIComponent(`is:issue "[${a.id}]" in:title`)}" target="_blank" rel="noopener">依頼の一覧</a></p>` : ''}
+  ${r?.local ? '<p class="small muted">まだ公開されていないため、main を手元で起動して測った。GitHub Pages で公開されると、公開版の測定に切り替わる。</p>' : ''}
   ${r ? `<p class="small muted">最新のコミット ${esc(r.commit)}（${jst(r.date)}）${esc(r.msg)}</p>${iss.length ? `<h2>残っている課題</h2>${issueList(iss)}` : ''}
   ${GROUPS.map(g => `<h2>${g.en}　${g.name}</h2>${foundList(CHECKS.filter(c => c.g === g.id).map(c => ({on: id, id: c.id, ...r.checks[c.id]})).sort((x, y) => RANK[y.s] - RANK[x.s]))}`).join('')}` : '<div class="empty"><b>まだ監査していない</b></div>'}`;
 }

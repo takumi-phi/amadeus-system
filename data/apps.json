@@ -7,5 +7,7 @@
 {"id":"lifelog","name":"Amadeus Life Log","role":"生活の記憶","repo":"takumi-phi/amadeus-lifelog","url":"https://takumi-phi.github.io/amadeus-lifelog/","allow":[],"known404":["/api/cards"],"accent":"#b8730f"},
 {"id":"ams","name":"AMS","role":"社長室ホーム（試作）","repo":"takumi-phi/amadeus-ams","url":"https://takumi-phi.github.io/amadeus-ams/","allow":[],"accent":"#8E2339"},
 {"id":"biblioscope","name":"Biblioscope","role":"点検読書メモ","repo":"takumi-phi/biblioscope","url":"https://takumi-phi.github.io/biblioscope/","allow":["https://www.googleapis.com/"],"accent":"#a64a24"},
-{"id":"pomodoro","name":"Amadeus Pomodoro","role":"集中の時計","repo":"takumi-phi/amadeus-pomodoro","url":"https://takumi-phi.github.io/amadeus-pomodoro/","allow":[],"accent":"#b3122e"}
+{"id":"pomodoro","name":"Amadeus Pomodoro","role":"集中の時計","repo":"takumi-phi/amadeus-pomodoro","url":"https://takumi-phi.github.io/amadeus-pomodoro/","allow":[],"accent":"#b3122e"},
+{"id":"training","pre":true,"name":"Amadeus Training","role":"筋力トレーニングの記録","repo":"takumi-phi/amadeus-training","url":"https://takumi-phi.github.io/amadeus-training/","allow":[],"accent":"#b3122e"},
+{"id":"asts","pre":true,"name":"AStS","role":"戦略と業務の流れ（見本）","repo":"takumi-phi/amadeus-asts","url":"https://takumi-phi.github.io/amadeus-asts/","allow":[],"accent":"#b3122e"}
 ]

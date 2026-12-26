@@ -1,7 +1,42 @@
 {
- "at": "2026-12-25T21:18:49.794Z",
- "prev": "2026-12-24T21:20:13.740Z",
+ "at": "2026-12-26T11:00:45.036Z",
+ "prev": "2026-12-25T21:18:49.794Z",
  "changes": [
+  {
+   "at": "2026-12-26T11:00:45.036Z",
+   "app": "synthesis",
+   "check": "dev-tap",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-26T11:00:45.036Z",
+   "app": "synthesis",
+   "check": "care-version",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-26T11:00:45.036Z",
+   "app": "synthesis",
+   "check": "care-changelog",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-26T11:00:45.036Z",
+   "app": "synthesis",
+   "check": "care-notes",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-26T11:00:45.036Z",
+   "app": "bio",
+   "check": "des-home",
+   "from": "warn",
+   "to": "pass"
+  },
   {
    "at": "2026-12-23T15:50:43.461Z",
    "app": "lifelog",
@@ -34,10 +69,10 @@
  "results": [
   {
    "id": "amadeus",
-   "version": "0.0.11",
-   "commit": "275fb6b",
-   "date": "2026-12-25T07:24:01+09:00",
-   "msg": "Merge pull request #7 from takumi-phi/claude/project-thread-4phusd",
+   "version": "0.0.12",
+   "commit": "a544e04",
+   "date": "2026-12-26T10:26:38+00:00",
+   "msg": "明るい表示を追加する（v0.0.12）",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -98,7 +133,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.0.11"
+     "e": "v0.0.12"
     },
     "care-changelog": {
      "s": "pass",
@@ -114,7 +149,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "10本すべて合格（102秒）"
+     "e": "10本すべて合格（112秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -124,10 +159,10 @@
   },
   {
    "id": "tex",
-   "version": "0.4.1",
-   "commit": "148fb4f",
-   "date": "2026-12-24T12:52:08+09:00",
-   "msg": "試験：日本語変換の下線を、次の描画を待ってから確かめる",
+   "version": "0.5.0",
+   "commit": "1c478c0",
+   "date": "2026-12-26T10:26:40+00:00",
+   "msg": "明るい表示を追加する（v0.5.0）",
    "screens": 3,
    "checks": {
     "live-200": {
@@ -188,7 +223,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.4.1"
+     "e": "v0.5.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -204,7 +239,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "8本すべて合格（45秒）"
+     "e": "8本すべて合格（53秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -214,10 +249,10 @@
   },
   {
    "id": "writing",
-   "version": "0.5.0",
-   "commit": "ea6a6ee",
-   "date": "2026-12-23T23:10:40Z",
-   "msg": "FLOW：条件分岐で考えの先を描き、道を篇にする（v0.5.0）",
+   "version": "0.6.0",
+   "commit": "c1c52b8",
+   "date": "2026-12-26T10:26:40+00:00",
+   "msg": "明るい表示を追加する（v0.6.0）",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -278,7 +313,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.5.0"
+     "e": "v0.6.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -294,7 +329,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "9本すべて合格（69秒）"
+     "e": "9本すべて合格（72秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -304,10 +339,10 @@
   },
   {
    "id": "synthesis",
-   "version": "0.15",
-   "commit": "348db8b",
-   "date": "2026-12-24T08:13:28Z",
-   "msg": "Test: measure the FLOW sheet after its opening animation",
+   "version": "0.16.1",
+   "commit": "11fe720",
+   "date": "2026-12-26T10:56:06+00:00",
+   "msg": "v0.16.1: 44px以上のボタン・版の表示・試験の直しを取り込む",
    "screens": 8,
    "checks": {
     "live-200": {
@@ -331,8 +366,8 @@
      "e": "8画面を測定、すべて16px以上"
     },
     "dev-tap": {
-     "s": "warn",
-     "e": "13種類：「✓ ここまで完了」32px、「工程を追加」32px、「選択中の文を定型文に登録」36px、「EDIT」36px、「HPLC」38px"
+     "s": "pass",
+     "e": "8画面を測定、すべて44px以上"
     },
     "dev-zoom": {
      "s": "pass",
@@ -367,16 +402,16 @@
      "e": "manifest とアイコンあり"
     },
     "care-version": {
-     "s": "warn",
-     "e": "アプリのコードに版の表示が見つからない"
+     "s": "pass",
+     "e": "v0.16.1"
     },
     "care-changelog": {
-     "s": "warn",
-     "e": "CHANGELOG.md なし"
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
     },
     "care-notes": {
-     "s": "warn",
-     "e": "CLAUDE.md なし"
+     "s": "pass",
+     "e": "CLAUDE.md あり"
     },
     "care-readme": {
      "s": "pass",
@@ -384,7 +419,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（88秒）"
+     "e": "1本すべて合格（89秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -394,10 +429,10 @@
   },
   {
    "id": "bio",
-   "version": "0.1.2",
-   "commit": "fa92e4c",
-   "date": "2026-12-24T10:06:35Z",
-   "msg": "v0.1.2: 吹き出しが心拍の線と印に重ならないようにする",
+   "version": "0.2.1",
+   "commit": "cfc6bb8",
+   "date": "2026-12-26T10:56:06+00:00",
+   "msg": "v0.2.1: ホーム画面用のアイコンと名前を取り込む",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -453,12 +488,12 @@
      "e": "指定あり"
     },
     "des-home": {
-     "s": "warn",
-     "e": "不足：manifest、apple-touch-icon"
+     "s": "pass",
+     "e": "manifest とアイコンあり"
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.1.2"
+     "e": "v0.2.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -474,7 +509,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（17秒）"
+     "e": "1本すべて合格（18秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -484,10 +519,10 @@
   },
   {
    "id": "lifelog",
-   "version": "0.4.1",
-   "commit": "f1d7173",
-   "date": "2026-12-23T22:56:28Z",
-   "msg": "試験：同期の終わりを正しく待つ（時々落ちるのを防ぐ。アプリの変更なし）",
+   "version": "0.5.0",
+   "commit": "cf778a6",
+   "date": "2026-12-26T10:26:38+00:00",
+   "msg": "明るい表示を追加する（v0.5.0）",
    "screens": 5,
    "checks": {
     "live-200": {
@@ -548,7 +583,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.4.1"
+     "e": "v0.5.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -564,7 +599,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "6本すべて合格（66秒）"
+     "e": "6本すべて合格（71秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -574,10 +609,10 @@
   },
   {
    "id": "ams",
-   "version": "0.4.3",
-   "commit": "9e7fd3e",
-   "date": "2026-12-23T22:56:28Z",
-   "msg": "更新のとき姉妹アプリのオフライン用の写しを消さない（v0.4.3）",
+   "version": "0.5.0",
+   "commit": "ba7ff83",
+   "date": "2026-12-26T10:26:38+00:00",
+   "msg": "明るい表示を追加する（v0.5.0）",
    "screens": 1,
    "checks": {
     "live-200": {
@@ -692,7 +727,7 @@
     },
     "dev-tap": {
      "s": "warn",
-     "e": "7種類：「書名で検索」33px、「この本を登録」33px、「メモを保存」40px、「新規に戻る」40px、「Markdown出力」40px"
+     "e": "8種類：「書名で検索」33px、「この本を登録」33px、「保存」33px、「メモを保存」40px、「新規に戻る」40px"
     },
     "dev-zoom": {
      "s": "pass",
@@ -712,7 +747,7 @@
     },
     "des-bg": {
      "s": "warn",
-     "e": "背景 rgb(244, 245, 246)"
+     "e": "背景 rgb(23, 25, 29)"
     },
     "des-splash": {
      "s": "warn",
@@ -754,10 +789,10 @@
   },
   {
    "id": "pomodoro",
-   "version": "0.1.0",
-   "commit": "25023c5",
-   "date": "2026-12-23T15:17:29Z",
-   "msg": "Amadeus Pomodoro v0.1.0: 集中と休憩を刻む時計",
+   "version": "0.2.0",
+   "commit": "5cde84e",
+   "date": "2026-12-26T10:26:40+00:00",
+   "msg": "Amadeus Pomodoro v0.2.0: 明るい表示を追加する",
    "screens": 4,
    "checks": {
     "live-200": {
@@ -818,7 +853,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.1.0"
+     "e": "v0.2.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -834,7 +869,189 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（75秒）"
+     "e": "4本すべて合格（76秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "training",
+   "local": true,
+   "version": "0.2.0",
+   "commit": "c171043",
+   "date": "2026-12-26T10:26:40+00:00",
+   "msg": "Amadeus Training v0.2.0: 明るい表示を追加する",
+   "screens": 10,
+   "checks": {
+    "live-200": {
+     "s": "unknown",
+     "e": "公開前（HTTP 404）。ほかの項目は main を手元で起動して測った"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "10画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "unknown",
+     "e": "公開前"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "10画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "10画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "10画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "10画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.2.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "4本すべて合格（27秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    }
+   }
+  },
+  {
+   "id": "asts",
+   "local": true,
+   "version": "0.3.0",
+   "commit": "1d4e971",
+   "date": "2026-12-26T10:26:38+00:00",
+   "msg": "明るい表示を追加する（0.3.0）",
+   "screens": 5,
+   "checks": {
+    "live-200": {
+     "s": "unknown",
+     "e": "公開前（HTTP 404）。ほかの項目は main を手元で起動して測った"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "5画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "unknown",
+     "e": "公開前"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "5画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "5画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "5画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "5画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.3.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "3本すべて合格（3秒）"
     },
     "test-ci": {
      "s": "pass",

@@ -3,6 +3,7 @@
 import {chromium} from 'playwright';
 import {execFileSync} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import {CHECKS} from '../js/standard.js';
 const root = path.resolve(process.argv[2] || '../src');
@@ -10,26 +11,41 @@ const at = f => new URL('../data/' + f, import.meta.url), load = f => existsSync
 const apps = load('apps.json'), suites = load('suites.json') || {}, before = load('audit.json');
 const level = Object.fromEntries(CHECKS.map(c => [c.id, c.level]));
 const browser = await chromium.launch();
+// 公開前のアプリは、main のクローンをこの場で配って測る
+const TYPE = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json'};
+const serve = dir => new Promise(ok => {
+  const s = http.createServer((q, r) => {
+    const u = decodeURIComponent(new URL(q.url, 'http://x').pathname), f = path.join(dir, u.endsWith('/') ? u + 'index.html' : u);
+    if (!f.startsWith(dir + path.sep) || !existsSync(f)) { r.statusCode = 404; return r.end(); }
+    r.setHeader('content-type', TYPE[path.extname(f)] || 'text/plain'); r.end(readFileSync(f));
+  }).listen(0, '127.0.0.1', () => ok(s));
+});
+// "pre" のアプリで、公開URLが404で、まだ一度も公開を確かめていないものだけを公開前とみなす（公開後に開けなくなれば不適合になる）
+async function unpublished(a) {
+  if (!a.pre || before?.results.find(r => r.id === a.id && !r.local)) return false;
+  return fetch(a.url).then(r => r.status === 404, () => false);
+}
 
 async function audit(a) {
   const dir = path.join(root, a.repo.split('/')[1]), c = {};
   const put = (id, ok, e) => { c[id] = {s: ok === null ? 'unknown' : ok ? 'pass' : level[id] === 'must' ? 'fail' : 'warn', e}; };
   const file = f => existsSync(path.join(dir, f)) ? readFileSync(path.join(dir, f), 'utf8') : null;
   const git = (...x) => execFileSync('git', ['-C', dir, ...x], {encoding: 'utf8'}).trim();
+  const srv = await unpublished(a) ? await serve(dir) : null, url = srv ? `http://127.0.0.1:${srv.address().port}/` : a.url;
   const src = git('ls-files').split('\n').filter(f => /^(index\.html|js\/.*\.js|css\/.*\.css)$/.test(f)).map(file).join('\n');
 
   // ---- 公開版を iPhone 相当で開く ----
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, locale: 'ja-JP', timezoneId: 'Asia/Tokyo', serviceWorkers: 'block', colorScheme: 'dark'});
-  const p = await ctx.newPage(), errs = new Set, ext = new Set, origin = new URL(a.url).origin;
+  const p = await ctx.newPage(), errs = new Set, ext = new Set, origin = new URL(url).origin;
   p.on('pageerror', e => errs.add(e.message.slice(0, 140)));
   p.on('console', m => { if (m.type() !== 'error') return; if ((a.known404 || []).some(x => m.location().url.includes(x))) known++; else errs.add(m.text().slice(0, 140)); });
   p.on('request', q => { const u = q.url(); if (/^https?:/.test(u) && !u.startsWith(origin) && !a.allow.some(x => u.startsWith(x))) ext.add(new URL(u).host); });
   p.on('dialog', d => d.dismiss().catch(() => {}));
   let html = '', screens = 0, known = 0; const over = [], inputs = new Set, taps = new Map;
   try {
-    const r = await p.goto(a.url, {waitUntil: 'load', timeout: 25000});
+    const r = await p.goto(url, {waitUntil: 'load', timeout: 25000});
     html = await r.text();
-    put('live-200', r.status() === 200, `HTTP ${r.status()}`);
+    put('live-200', srv ? null : r.status() === 200, srv ? '公開前（HTTP 404）。ほかの項目は main を手元で起動して測った' : `HTTP ${r.status()}`);
     await p.waitForTimeout(2600); // 起動演出が明けるまで
     const measure = async name => {
       screens++;
@@ -83,11 +99,11 @@ async function audit(a) {
   } catch (e) {
     if (!c['live-200']) put('live-200', false, String(e.message).split('\n')[0].slice(0, 140));
   }
-  await ctx.close();
+  await ctx.close(); srv?.close();
 
   // ---- リポジトリ ----
   const local = file('index.html');
-  if (html) put('live-sync', html === local, html === local ? 'main と一致' : '公開版と main が異なる（反映待ち、またはキャッシュの可能性）');
+  if (srv) put('live-sync', null, '公開前'); else if (html) put('live-sync', html === local, html === local ? 'main と一致' : '公開版と main が異なる（反映待ち、またはキャッシュの可能性）');
   put('des-motion', /prefers-reduced-motion/.test(src), /prefers-reduced-motion/.test(src) ? '指定あり' : '指定なし');
   const pkg = JSON.parse(file('package.json') || '{}'), log = file('CHANGELOG.md');
   const shown = src.match(/v(\d+\.\d+\.\d+(?:\.\d+)?)/)?.[1] || src.match(/VERSION\s*=\s*['"](\d+\.\d+[\d.]*)/)?.[1] || src.match(/['"](\d+\.\d+\.\d+)['"]/)?.[1];
@@ -107,10 +123,10 @@ async function audit(a) {
   for (const k of CHECKS) if (!c[k.id]) c[k.id] = {s: 'unknown', e: '公開版を開けず、測れなかった'};
   const [commit, date, msg] = git('log', '-1', '--format=%h%x09%cI%x09%s').split('\t');
   const ver = shown || pkg.version || log?.match(/v(\d+\.\d+\.\d+)/)?.[1] || git('log', '-30', '--format=%s').match(/^v(\d+\.\d+(?:\.\d+)?)/m)?.[1] || '';
-  return {id: a.id, version: ver, commit, date, msg, screens, checks: Object.fromEntries(CHECKS.map(k => [k.id, c[k.id]]))};
+  return {id: a.id, ...(srv ? {local: true} : {}), version: ver, commit, date, msg, screens, checks: Object.fromEntries(CHECKS.map(k => [k.id, c[k.id]]))};
 }
 const now = new Date().toISOString(), list = [...apps], got = {};
-await Promise.all([0, 1, 2].map(async () => { let a; while (a = list.shift()) { got[a.id] = await audit(a); if (got[a.id].checks['live-200'].s !== 'pass' || got[a.id].checks['live-errors'].s === 'unknown') got[a.id] = await audit(a); /* 一時的な通信の失敗なら、もう一度だけ測る */ console.log('済', a.id); } }));
+await Promise.all([0, 1, 2].map(async () => { let a; while (a = list.shift()) { got[a.id] = await audit(a); if (!got[a.id].local && got[a.id].checks['live-200'].s !== 'pass' || got[a.id].checks['live-errors'].s === 'unknown') got[a.id] = await audit(a); /* 一時的な通信の失敗なら、もう一度だけ測る */ console.log('済', a.id); } }));
 await browser.close();
 const results = apps.map(a => got[a.id]), changes = [];
 for (const r of results) { const o = before?.results.find(x => x.id === r.id); if (o) for (const k of CHECKS) { const f = o.checks[k.id]?.s, t = r.checks[k.id].s; if (f && f !== t) changes.push({at: now, app: r.id, check: k.id, from: f, to: t}); } }
