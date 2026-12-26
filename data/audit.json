@@ -1,6 +1,6 @@
 {
- "at": "2026-12-26T14:34:54.809Z",
- "prev": "2026-12-26T14:27:21.839Z",
+ "at": "2026-12-26T15:51:11.496Z",
+ "prev": "2026-12-26T14:34:54.809Z",
  "changes": [
   {
    "at": "2026-12-26T14:18:30.363Z",
@@ -271,10 +271,10 @@
   },
   {
    "id": "writing",
-   "version": "0.6.1",
-   "commit": "eb6fd7b",
-   "date": "2026-12-26T14:08:32Z",
-   "msg": "広い画面では明るさの切り替えを上のメニューに置く",
+   "version": "0.7.0",
+   "commit": "63d570e",
+   "date": "2026-12-26T14:45:49Z",
+   "msg": "オフライン起動と、GitHub 非公開リポジトリへの自動保存（v0.7.0）",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -307,7 +307,7 @@
     },
     "safe-csp": {
      "s": "pass",
-     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-ac"
     },
     "safe-inline": {
      "s": "pass",
@@ -335,7 +335,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.6.1"
+     "e": "v0.7.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -351,7 +351,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "9本すべて合格（69秒）"
+     "e": "11本すべて合格（86秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -1118,10 +1118,10 @@
   },
   {
    "id": "library",
-   "version": "0.2.0",
-   "commit": "fb67a22",
-   "date": "2026-12-26T14:27:56Z",
-   "msg": "Amadeus Library v0.2.0: 自動で集める・書影・手元にない関連書・明るい表示",
+   "version": "0.3.0",
+   "commit": "af9da86",
+   "date": "2026-12-26T14:51:54Z",
+   "msg": "Amadeus Library v0.3.0: 端末の同期",
    "screens": 4,
    "checks": {
     "live-200": {
@@ -1182,7 +1182,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.0"
+     "e": "v0.3.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -1198,7 +1198,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "5本すべて合格（32秒）"
+     "e": "6本すべて合格（44秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -1213,9 +1213,9 @@
   {
    "id": "aols",
    "version": "0.2.0",
-   "commit": "35b3126",
-   "date": "2026-12-26T14:21:34Z",
-   "msg": "公開論文からカード23枚を追加し、検索を独立した画面にする（v0.2.0）",
+   "commit": "788becc",
+   "date": "2026-12-26T14:50:48Z",
+   "msg": "原典にない使い道の見当を、推論の印で書いてよいことにする",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -1292,7 +1292,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "3本すべて合格（15秒）"
+     "e": "3本すべて合格（14秒）"
     },
     "test-ci": {
      "s": "pass",
