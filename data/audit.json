@@ -1,6 +1,6 @@
 {
- "at": "2026-12-26T14:18:30.363Z",
- "prev": "2026-12-26T11:18:54.900Z",
+ "at": "2026-12-26T14:27:21.839Z",
+ "prev": "2026-12-26T14:18:30.363Z",
  "changes": [
   {
    "at": "2026-12-26T14:18:30.363Z",
@@ -1024,10 +1024,10 @@
   {
    "id": "asts",
    "local": true,
-   "version": "0.5.0",
-   "commit": "7f8ec7c",
-   "date": "2026-12-26T14:08:28Z",
-   "msg": "Notionの読めない行だけを外して残りを表示する。明るさの切り替えは共通の処理に移す（0.5.0）",
+   "version": "0.5.1",
+   "commit": "b4fe869",
+   "date": "2026-12-26T14:24:21Z",
+   "msg": "基本理念が複数あるとき、すべてを同じ大きさで並べる（0.5.1）",
    "screens": 5,
    "checks": {
     "live-200": {
@@ -1088,7 +1088,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.5.0"
+     "e": "v0.5.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -1104,7 +1104,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "3本すべて合格（4秒）"
+     "e": "3本すべて合格（3秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -1199,6 +1199,100 @@
     "test-suite": {
      "s": "pass",
      "e": "4本すべて合格（28秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
+    }
+   }
+  },
+  {
+   "id": "aols",
+   "version": "0.2.0",
+   "commit": "35b3126",
+   "date": "2026-12-26T14:21:34Z",
+   "msg": "公開論文からカード23枚を追加し、検索を独立した画面にする（v0.2.0）",
+   "screens": 10,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "10画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "10画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "10画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "10画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "10画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.2.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "3本すべて合格（15秒）"
     },
     "test-ci": {
      "s": "pass",
