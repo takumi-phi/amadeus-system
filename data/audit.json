@@ -1,6 +1,6 @@
 {
- "at": "2026-12-26T11:03:43.772Z",
- "prev": "2026-12-26T11:00:45.036Z",
+ "at": "2026-12-26T11:18:54.900Z",
+ "prev": "2026-12-26T11:03:43.772Z",
  "changes": [
   {
    "at": "2026-12-26T11:00:45.036Z",
@@ -69,10 +69,10 @@
  "results": [
   {
    "id": "amadeus",
-   "version": "0.0.12",
-   "commit": "a544e04",
-   "date": "2026-12-26T10:26:38Z",
-   "msg": "明るい表示を追加する（v0.0.12）",
+   "version": "0.0.13",
+   "commit": "8b959a2",
+   "date": "2026-12-26T11:16:01Z",
+   "msg": "NEWS の【応用案】を要約と分けて表示する（v0.0.13）",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -133,7 +133,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.0.12"
+     "e": "v0.0.13"
     },
     "care-changelog": {
      "s": "pass",
@@ -149,11 +149,15 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "10本すべて合格（112秒）"
+     "e": "10本すべて合格（104秒）"
     },
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -244,6 +248,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -334,6 +342,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -424,6 +436,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -514,6 +530,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -604,6 +624,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -694,6 +718,10 @@
     "test-ci": {
      "s": "warn",
      "e": "試験を走らせる設定なし"
+    },
+    "test-green": {
+     "s": "unknown",
+     "e": "自動試験の設定がない"
     }
    }
   },
@@ -784,6 +812,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -874,6 +906,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -965,6 +1001,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },
@@ -1056,6 +1096,10 @@
     "test-ci": {
      "s": "pass",
      "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   }
