@@ -9,5 +9,6 @@
 {"id":"biblioscope","name":"Biblioscope","role":"点検読書メモ","repo":"takumi-phi/biblioscope","url":"https://takumi-phi.github.io/biblioscope/","allow":["https://www.googleapis.com/"],"accent":"#a64a24"},
 {"id":"pomodoro","name":"Amadeus Pomodoro","role":"集中の時計","repo":"takumi-phi/amadeus-pomodoro","url":"https://takumi-phi.github.io/amadeus-pomodoro/","allow":[],"accent":"#b3122e"},
 {"id":"training","pre":true,"name":"Amadeus Training","role":"筋力トレーニングの記録","repo":"takumi-phi/amadeus-training","url":"https://takumi-phi.github.io/amadeus-training/","allow":[],"accent":"#b3122e"},
-{"id":"asts","pre":true,"name":"AStS","role":"戦略と業務の流れ（見本）","repo":"takumi-phi/amadeus-asts","url":"https://takumi-phi.github.io/amadeus-asts/","allow":[],"accent":"#b3122e"}
+{"id":"asts","pre":true,"name":"AStS","role":"戦略と業務の流れ（見本）","repo":"takumi-phi/amadeus-asts","url":"https://takumi-phi.github.io/amadeus-asts/","allow":[],"accent":"#b3122e"},
+{"id":"library","name":"Amadeus Library","role":"蔵書の管理","repo":"takumi-phi/amadeus-library","url":"https://takumi-phi.github.io/amadeus-library/","allow":["https://api.openbd.jp/","https://www.googleapis.com/"],"accent":"#b3122e"}
 ]
