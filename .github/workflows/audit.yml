@@ -23,6 +23,8 @@ jobs:
       sha: ${{ steps.save.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }} # 順番待ちの間に main が進んでいたら、最新から始める
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -50,9 +52,13 @@ jobs:
           if [ "$AUDIT" = true ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            # 測っている間に main が進んでいても、測定結果の2つは今回のものを丸ごと使う
+            cp data/audit.json data/suites.json "$RUNNER_TEMP/"
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            cp "$RUNNER_TEMP/audit.json" "$RUNNER_TEMP/suites.json" data/
             git add data/audit.json data/suites.json
             git commit -m "監査 $(TZ=Asia/Tokyo date +%F)"
-            git pull -q --rebase origin "$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
