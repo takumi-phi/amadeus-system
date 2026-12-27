@@ -43,6 +43,7 @@ function overview() {
   const ngApps = new Set(bad.filter(x => x.s === 'fail').map(x => x.app)).size;
   return `<h1>OVERVIEW</h1>
   <p class="lead2">${ngApps ? `${apps.length}本のうち${ngApps}本に、必須の基準を満たさない項目がある。` : `${apps.length}本とも、必須の基準に不適合はない。`}監査 ${jst(audit.at)}</p>
+  ${(() => { const all = n.pass + n.warn + n.fail + n.unknown, v = all ? (n.pass === all ? 1 : Math.floor(n.pass / all * 1e6) / 1e6).toFixed(6) : '-.------'; return `<div class="meter" role="img" aria-label="適合の割合 ${v}。${all}項目のうち${n.pass}項目が適合">${Nixie.html(v)}<small aria-hidden="true">適合 ${n.pass}／${all}</small></div>`; })()}
   <div class="tally">${['fail', 'unknown', 'warn', 'pass'].map(k => `<div><b class="${k}">${n[k]}</b><span>${LABEL[k]}</span></div>`).join('')}</div>
   <div class="grid"><div class="gr head"><span class="ap">アプリ</span>${GROUPS.map(g => `<span class="cell">${g.name}</span>`).join('')}<span></span></div>
   ${audit.results.map(r => { const a = appOf(r.id); return `<a class="gr" href="#app-${r.id}"><span class="ap"><b>${esc(a.name)}</b><small>${esc(a.role)}${r.version ? '　v' + esc(r.version) : ''}${r.local ? '　公開前' : ''}</small></span>${GROUPS.map(g => {

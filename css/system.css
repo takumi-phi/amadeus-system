@@ -66,3 +66,4 @@ dialog h2{border:0;margin:0 0 6px;padding:0;color:var(--fg);font-size:17px;lette
   .std thead{display:none}.std tr{display:block;border-top:1px solid var(--line);padding:10px 0}.std td{display:block;border:0;padding:0}
 }
 .grow{flex:1}.near{margin:0 0 6px}.std .w1{width:26%}.std .w3{width:64px}
+.meter{display:flex;align-items:center;gap:12px;margin:0 0 14px}.meter small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
