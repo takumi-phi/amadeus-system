@@ -132,8 +132,8 @@
   }
  },
  "writing": {
-  "commit": "eb1b7bb",
-  "at": "2026-12-28T13:53:56.812Z",
+  "commit": "75168e0",
+  "at": "2026-12-28T14:02:03.194Z",
   "files": {
    "editing": {
     "code": 0,
@@ -144,13 +144,13 @@
    "field": {
     "code": 0,
     "timeout": false,
-    "sec": 10,
+    "sec": 13,
     "fails": []
    },
    "math": {
     "code": 0,
     "timeout": false,
-    "sec": 4,
+    "sec": 2,
     "fails": []
    },
    "merge": {
@@ -162,19 +162,19 @@
    "flow": {
     "code": 0,
     "timeout": false,
-    "sec": 8,
-    "fails": []
-   },
-   "quote": {
-    "code": 0,
-    "timeout": false,
-    "sec": 11,
+    "sec": 9,
     "fails": []
    },
    "offline": {
     "code": 0,
     "timeout": false,
     "sec": 15,
+    "fails": []
+   },
+   "quote": {
+    "code": 0,
+    "timeout": false,
+    "sec": 12,
     "fails": []
    },
    "shelf": {
@@ -186,7 +186,7 @@
    "reading": {
     "code": 0,
     "timeout": false,
-    "sec": 11,
+    "sec": 12,
     "fails": []
    },
    "storage": {
@@ -222,7 +222,7 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 21,
+    "sec": 22,
     "fails": []
    }
   }
