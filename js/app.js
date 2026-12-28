@@ -35,6 +35,58 @@ const askUrl = (a, r) => `https://github.com/${REPO}/issues/new?` + new URLSearc
 版：${r?.version ? 'v' + r.version : '不明'}（${r?.commit || '不明'}）
 `});
 const askBtn = (a, r) => a.improve ? `<a class="btnl" href="${esc(askUrl(a, r))}" target="_blank" rel="noopener">改善を依頼</a>` : '';
+// ---- 一覧のカードと並び順 ----
+const SORT = {custom: '自分の順', often: 'よく開く順（30日）', recent: '最近開いた順', state: '直すものが多い順'}, MONTH = 30 * 864e5;
+let arranging = false, dragging = null;
+const sortMode = () => Object.hasOwn(SORT, store.prefs().sort) ? store.prefs().sort : 'custom';
+const opens = id => { const l = store.prefs().opens?.[id]; return Array.isArray(l) ? l.filter(t => Date.now() - t < MONTH) : []; };
+const icon = id => `<img class="ico" src="icons/apps/${id}.png" alt="" width="72" height="72" draggable="false">`;
+// 保存した順にない新しいアプリは後ろに足す。同点は「自分の順」のまま
+function ordered() {
+  const o = Array.isArray(store.prefs().order) ? store.prefs().order : [], at = id => { const i = o.indexOf(id); return i < 0 ? o.length + apps.findIndex(a => a.id === id) : i; };
+  const l = audit.results.filter(r => appOf(r.id)).sort((a, b) => at(a.id) - at(b.id)), n = r => count(r.checks);
+  const by = {often: (a, b) => opens(b.id).length - opens(a.id).length, recent: (a, b) => Math.max(0, ...opens(b.id)) - Math.max(0, ...opens(a.id)), state: (a, b) => n(b).fail - n(a).fail || n(b).unknown - n(a).unknown || n(b).warn - n(a).warn}[arranging ? 'custom' : sortMode()];
+  return by ? l.sort(by) : l;
+}
+function card(r) {
+  const a = appOf(r.id), n = count(r.checks), w = worst(Object.values(r.checks).map(c => c.s)), txt = w === 'pass' ? LABEL[w] : LABEL[w] + n[w];
+  const body = `${icon(a.id)}<b>${esc(a.name)}</b><span class="badge ${w}" title="${txt}"><span aria-hidden="true">${MARK[w]}${w === 'pass' ? '' : n[w]}</span><span class="sr">${txt}</span></span>`;
+  return arranging ? `<button class="card" data-card="${a.id}">${body}</button>` : `<a class="card" data-card="${a.id}" href="#app-${a.id}">${body}</a>`;
+}
+// 動かすカードそのものは DOM から外さず、まわりのカードを動かす（外すと指の追跡や選択が切れる）
+function shift(el, to) {
+  const box = el.parentElement, l = [...box.children], from = l.indexOf(el); to = Math.max(0, Math.min(l.length - 1, to)); if (to === from) return false;
+  if (to > from) for (const x of l.slice(from + 1, to + 1)) box.insertBefore(x, el); else { const ref = el.nextSibling; for (const x of l.slice(to, from)) box.insertBefore(x, ref); }
+  return true;
+}
+const keepOrder = el => { const l = [...document.querySelectorAll('.cards [data-card]')].map(e => e.dataset.card); return save(() => store.setPrefs({order: l, sort: 'custom'}), `${appOf(el.dataset.card).name}を${l.indexOf(el.dataset.card) + 1}番目に置いた`); };
+function follow() {
+  const g = dragging; if (!g) return;
+  const edge = g.y < 90 ? -8 : g.y > innerHeight - 70 ? 8 : 0; if (edge) scrollBy(0, edge);
+  const b = g.el.parentElement.getBoundingClientRect(), x = g.x - b.left, y = g.y - b.top, l = [...g.el.parentElement.children];
+  const to = l.findIndex(e => e !== g.el && x > e.offsetLeft && x < e.offsetLeft + e.offsetWidth && y > e.offsetTop && y < e.offsetTop + e.offsetHeight);
+  if (to >= 0 && shift(g.el, to)) g.moved = true;
+  g.el.style.transform = `translate(${x - g.dx - g.el.offsetLeft}px,${y - g.dy - g.el.offsetTop}px) scale(1.05)`;
+  g.raf = requestAnimationFrame(follow);
+}
+main.addEventListener('pointerdown', e => {
+  const el = arranging && !dragging && e.button === 0 && e.target.closest('[data-card]'); if (!el) return;
+  const b = el.getBoundingClientRect(); dragging = {el, id: e.pointerId, x: e.clientX, y: e.clientY, dx: e.clientX - b.left, dy: e.clientY - b.top, moved: false};
+  el.setPointerCapture(e.pointerId); el.classList.add('drag'); follow();
+});
+main.addEventListener('pointermove', e => { if (dragging?.id === e.pointerId) { dragging.x = e.clientX; dragging.y = e.clientY; } });
+const drop = e => { const g = dragging; if (g?.id !== e.pointerId) return; cancelAnimationFrame(g.raf); if (e.type === 'pointerup') { g.x = e.clientX; g.y = e.clientY; follow(); cancelAnimationFrame(g.raf); } dragging = null; g.el.classList.remove('drag'); g.el.style.transform = ''; if (g.moved) keepOrder(g.el); };
+main.addEventListener('pointerup', drop); main.addEventListener('pointercancel', drop);
+main.addEventListener('keydown', e => {
+  const el = arranging && e.target.closest('[data-card]'); if (!el) return;
+  const l = [...el.parentElement.children], cols = l.filter(x => x.offsetTop === l[0].offsetTop).length, d = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols}[e.key]; if (!d) return;
+  e.preventDefault(); if (shift(el, l.indexOf(el) + d)) keepOrder(el);
+});
+// カードを開いた回数を30日分だけ数える。数えられなくても、開くのは妨げない
+main.addEventListener('click', e => { const el = e.target.closest('a[data-card]'); if (el) store.setPrefs({opens: Object.fromEntries(apps.map(a => [a.id, [...opens(a.id), ...(a.id === el.dataset.card ? [Date.now()] : [])].slice(-300)]).filter(x => x[1].length))}).catch(() => {}); });
+// 詳細の頭に出す、6分野の状態
+const fields = r => `<div class="fields">${GROUPS.map(g => { const l = CHECKS.filter(c => c.g === g.id).map(c => r.checks[c.id].s), w = worst(l), k = l.filter(s => s === w).length; return `<span class="cell ${w}"><small class="muted">${g.name}</small>${MARK[w]}<small>${w === 'pass' ? LABEL[w] : LABEL[w] + k}</small></span>`; }).join('')}</div>`;
+
 function overview() {
   if (!audit) return '<div class="empty"><b>監査結果がない</b>npm run audit を実行すると、ここに一覧が出る。</div>';
   const n = {pass: 0, warn: 0, fail: 0, unknown: 0};
@@ -43,23 +95,23 @@ function overview() {
   const ngApps = new Set(bad.filter(x => x.s === 'fail').map(x => x.app)).size;
   return `<h1>OVERVIEW</h1>
   <p class="lead2">${ngApps ? `${apps.length}本のうち${ngApps}本に、必須の基準を満たさない項目がある。` : `${apps.length}本とも、必須の基準に不適合はない。`}監査 ${jst(audit.at)}</p>
+  ${(() => { const all = n.pass + n.warn + n.fail + n.unknown, v = all ? (n.pass === all ? 1 : Math.floor(n.pass / all * 1e6) / 1e6).toFixed(6) : '-.------'; return `<div class="meter" role="img" aria-label="適合の割合 ${v}。${all}項目のうち${n.pass}項目が適合">${Nixie.html(v)}<small aria-hidden="true">適合 ${n.pass}／${all}</small></div>`; })()}
   <div class="tally">${['fail', 'unknown', 'warn', 'pass'].map(k => `<div><b class="${k}">${n[k]}</b><span>${LABEL[k]}</span></div>`).join('')}</div>
-  <div class="grid"><div class="gr head"><span class="ap">アプリ</span>${GROUPS.map(g => `<span class="cell">${g.name}</span>`).join('')}<span></span></div>
-  ${audit.results.map(r => { const a = appOf(r.id); return `<a class="gr" href="#app-${r.id}"><span class="ap"><b>${esc(a.name)}</b><small>${esc(a.role)}${r.version ? '　v' + esc(r.version) : ''}${r.local ? '　公開前' : ''}</small></span>${GROUPS.map(g => {
-    const l = CHECKS.filter(c => c.g === g.id).map(c => r.checks[c.id].s), w = worst(l), k = l.filter(s => s === w).length;
-    return `<span class="cell ${w}" data-n="${g.name}" title="${LABEL[w]}">${MARK[w]}<small>${w === 'pass' ? LABEL[w] : LABEL[w] + k}</small></span>`; }).join('')}<span class="go" aria-hidden="true">›</span></a>`; }).join('')}</div>
-  <p class="key">各欄は、その分野でいちばん悪い状態と件数。未確認は適合に数えない。</p>
+  <div class="sortbar"><label for="sort">並び順</label><select id="sort"${arranging ? ' disabled' : ''}>${opts(SORT, sortMode())}</select><button id="arrange" aria-pressed="${arranging}">${arranging ? '完了' : '並べ替える'}</button></div>
+  ${arranging ? '<p class="small muted near">カードを押したまま動かす。キーボードなら、カードを選んで矢印キー。</p>' : ''}
+  <div class="cards${arranging ? ' arranging' : ''}">${ordered().map(card).join('')}</div>
+  <p class="key"><span>右上の印は、そのアプリでいちばん悪い状態と件数。</span>${['fail', 'unknown', 'warn', 'pass'].map(k => `<span><b class="${k}">${MARK[k]}</b> ${LABEL[k]}</span>`).join('')}</p>
   ${audit.changes.length ? `<h2>最近の変化（14日間）</h2><ul class="items">${audit.changes.map(c => `<li>${tag(c.to)}<div><b>${esc(appOf(c.app)?.name)}　${esc(chk(c.check)?.name)}</b><span class="ev">${c.at ? jst(c.at, {month: "numeric", day: "numeric"}) + "　" : ""}前は${LABEL[c.from]}</span></div></li>`).join('')}</ul>` : ''}
   <h2>先に直すもの</h2>${bad.length ? foundList(bad) : '<div class="empty"><b>必須の不適合なし</b></div>'}`;
 }
 function detail(id) {
   const a = appOf(id), r = resOf(id); if (!a) return overview();
   const iss = store.all('issues').filter(i => i.app === id && !closed(i));
-  return `<a class="back" href="#overview">‹ 一覧へ</a><div class="top"><div><h1 class="nm">${esc(a.name)}</h1><p class="lead2">${esc(a.role)}${r?.version ? '　v' + esc(r.version) : ''}</p></div>
+  return `<a class="back" href="#overview">‹ 一覧へ</a><div class="top"><div class="who">${icon(id)}<div><h1 class="nm">${esc(a.name)}</h1><p class="lead2">${esc(a.role)}${r?.version ? '　v' + esc(r.version) : ''}${r?.local ? '　公開前' : ''}</p></div></div>
   <div class="row">${r?.local ? '' : `<a class="btnl primary" href="${esc(a.url)}" target="_blank" rel="noopener">アプリを開く</a>`}${askBtn(a, r)}<a class="btnl" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">GitHub</a><button data-rel="${id}">リリース判定</button></div></div>
   ${a.improve ? `<p class="small muted">改善の依頼は GitHub に投稿され、誰でも読める。実験の内容、健康、職場、個人の情報は書かない。　<a href="https://github.com/${REPO}/issues?q=${encodeURIComponent(`is:issue "[${a.id}]" in:title`)}" target="_blank" rel="noopener">依頼の一覧</a></p>` : ''}
   ${r?.local ? '<p class="small muted">まだ公開されていないため、main を手元で起動して測った。GitHub Pages で公開されると、公開版の測定に切り替わる。</p>' : ''}
-  ${r ? `<p class="small muted">最新のコミット ${esc(r.commit)}（${jst(r.date)}）${esc(r.msg)}</p>${iss.length ? `<h2>残っている課題</h2>${issueList(iss)}` : ''}
+  ${r ? `${fields(r)}<p class="small muted">最新のコミット ${esc(r.commit)}（${jst(r.date)}）${esc(r.msg)}</p>${iss.length ? `<h2>残っている課題</h2>${issueList(iss)}` : ''}
   ${GROUPS.map(g => `<h2>${g.en}　${g.name}</h2>${foundList(CHECKS.filter(c => c.g === g.id).map(c => ({on: id, id: c.id, ...r.checks[c.id]})).sort((x, y) => RANK[y.s] - RANK[x.s]))}`).join('')}` : '<div class="empty"><b>まだ監査していない</b></div>'}`;
 }
 const issueList = l => `<ul class="items">${l.map(i => `<li><span class="st ${closed(i) ? 'pass' : i.severity === 'high' ? 'fail' : 'warn'}">${ISSUE[i.status] || ''}</span><div><b>${esc(i.title)}</b><span class="ev">${esc(appOf(i.app)?.name || i.app)}　${SEV[i.severity] || ''}　${jst(i.updated)}${i.note ? '<br>' + esc(i.note) : ''}</span></div><button class="btn2" data-edit="${esc(i.id)}">編集</button></li>`).join('')}</ul>`;
@@ -104,7 +156,7 @@ function draw(enter) {
 }
 // 入力中の欄を消さないよう、書いている間と小窓を開いている間は描き直しを待つ
 let late = false;
-const refresh = () => { if (dlg.open || main.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox') late = true; else { late = false; draw(); } };
+const refresh = () => { if (dlg.open || arranging || main.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox') late = true; else { late = false; draw(); } };
 main.addEventListener('focusout', () => setTimeout(() => late && refresh(), 0));
 dlg.addEventListener('close', () => { dlg.innerHTML = ''; draw(); });
 
@@ -141,7 +193,8 @@ const patch = (id, fn, msg) => chain = chain.then(() => save(() => store.put('re
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if ('close' in d) dlg.close();
+  if (b.id === 'arrange') { arranging = !arranging; if (arranging && sortMode() !== 'custom') { if (!Array.isArray(store.prefs().order)) { arranging = false; const l = ordered().map(r => r.id); arranging = true; await save(() => store.setPrefs({order: l, sort: 'custom'}), ''); } else await save(() => store.setPrefs({sort: 'custom'}), ''); } late = false; draw(); $('#arrange')?.focus(); }
+  else if ('close' in d) dlg.close();
   else if (d.new !== undefined) { const [app, check] = d.new.split('|'), r = check && resOf(app).checks[check]; issueForm({app: app || filter.app || apps[0].id, check: check || '', title: check ? chk(check).name + (r.s === 'unknown' ? 'を確認する' : 'を満たしていない') : '', note: r?.e || '', severity: r?.s === 'fail' ? 'high' : 'mid', status: 'open'}); }
   else if (d.edit) { const i = store.get('issues', d.edit); if (i) issueForm(i); }
   else if (d.delissue) confirmBox('この課題を削除する？ 元には戻せない。', '削除する', () => save(() => store.del('issues', d.delissue), '課題を削除した'));
@@ -164,11 +217,12 @@ main.addEventListener('change', async e => {
   const t = e.target;
   if (t.dataset.man) patch(relId(), r => { r.manual = {...r.manual, [t.dataset.man]: t.checked ? new Date().toISOString() : ''}; return r; }, '確認を保存した');
   else if (t.dataset.waive) { const v = t.value; patch(relId(), r => { r.waive = {...r.waive, [t.dataset.waive]: v}; return r; }, '理由を保存した'); }
+  else if (t.id === 'sort') { await save(() => store.setPrefs({sort: t.value}), '並び順を変えた'); draw(); $('#sort')?.focus(); }
   else if (t.id === 'fApp' || t.id === 'fState') { filter[t.id === 'fApp' ? 'app' : 'state'] = t.value; $('#issueRows').innerHTML = issueRows(); }
   else if (t.id === 'bkFile' && t.files[0]) { try { const n = await store.restore(await t.files[0].text()); say(`${n}件を取り込んだ`); alertBar(''); } catch (x) { alertBar('復元できなかった：' + x.message); } t.value = ''; }
 });
 main.addEventListener('input', e => { if (e.target.id === 'fQ') { filter.q = e.target.value; $('#issueRows').innerHTML = issueRows(); } });
-addEventListener('hashchange', () => draw(true));
+addEventListener('hashchange', () => { arranging = false; dragging = null; draw(true); });
 
 async function splash() {
   try { if (sessionStorage.getItem('amadeus-system.splash')) return; sessionStorage.setItem('amadeus-system.splash', '1'); } catch {}

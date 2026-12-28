@@ -1,7 +1,77 @@
 {
- "at": "2026-12-26T11:18:54.900Z",
- "prev": "2026-12-26T11:03:43.772Z",
+ "at": "2026-12-28T14:02:03.839Z",
+ "prev": "2026-12-28T13:54:25.291Z",
  "changes": [
+  {
+   "at": "2026-12-28T14:02:03.839Z",
+   "app": "writing",
+   "check": "live-sync",
+   "from": "fail",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "amadeus",
+   "check": "live-errors",
+   "from": "fail",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "amadeus",
+   "check": "dev-tap",
+   "from": "pass",
+   "to": "warn"
+  },
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "writing",
+   "check": "live-sync",
+   "from": "pass",
+   "to": "fail"
+  },
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "ams",
+   "check": "care-version",
+   "from": "pass",
+   "to": "warn"
+  },
+  {
+   "at": "2026-12-27T21:19:48.091Z",
+   "app": "amadeus",
+   "check": "live-errors",
+   "from": "pass",
+   "to": "fail"
+  },
+  {
+   "at": "2026-12-27T21:19:48.091Z",
+   "app": "amadeus",
+   "check": "dev-tap",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-27T21:19:48.091Z",
+   "app": "ams",
+   "check": "care-version",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-26T14:18:30.363Z",
+   "app": "training",
+   "check": "live-200",
+   "from": "unknown",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-26T14:18:30.363Z",
+   "app": "training",
+   "check": "live-sync",
+   "from": "unknown",
+   "to": "pass"
+  },
   {
    "at": "2026-12-26T11:00:45.036Z",
    "app": "synthesis",
@@ -69,11 +139,11 @@
  "results": [
   {
    "id": "amadeus",
-   "version": "0.0.13",
-   "commit": "8b959a2",
-   "date": "2026-12-26T11:16:01Z",
-   "msg": "NEWS の【応用案】を要約と分けて表示する（v0.0.13）",
-   "screens": 6,
+   "version": "0.0.19",
+   "commit": "f24a3ff",
+   "date": "2026-12-28T08:25:10Z",
+   "msg": "AWS のカードを論証部品として取り込めるようにする",
+   "screens": 7,
    "checks": {
     "live-200": {
      "s": "pass",
@@ -81,7 +151,7 @@
     },
     "live-errors": {
      "s": "pass",
-     "e": "6画面を測定、エラーなし"
+     "e": "7画面を測定、エラーなし"
     },
     "live-sync": {
      "s": "pass",
@@ -89,15 +159,15 @@
     },
     "dev-overflow": {
      "s": "pass",
-     "e": "6画面を測定、はみ出しなし"
+     "e": "7画面を測定、はみ出しなし"
     },
     "dev-input": {
      "s": "pass",
-     "e": "6画面を測定、すべて16px以上"
+     "e": "7画面を測定、すべて16px以上"
     },
     "dev-tap": {
      "s": "warn",
-     "e": "4種類：「宗教哲学」32px、「認識論」32px、「形而上学」32px、「業界・学会」32px"
+     "e": "4種類：「業界・学会」32px、「宗教哲学」32px、「認識論」32px、「形而上学」32px"
     },
     "dev-zoom": {
      "s": "pass",
@@ -105,7 +175,7 @@
     },
     "safe-csp": {
      "s": "pass",
-     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'non"
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://raw.githubusercontent.com https://api.gi"
     },
     "safe-inline": {
      "s": "pass",
@@ -113,7 +183,7 @@
     },
     "safe-net": {
      "s": "pass",
-     "e": "6画面を測定、許可外の通信なし"
+     "e": "7画面を測定、許可外の通信なし"
     },
     "des-bg": {
      "s": "pass",
@@ -133,7 +203,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.0.13"
+     "e": "v0.0.19"
     },
     "care-changelog": {
      "s": "pass",
@@ -149,7 +219,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "10本すべて合格（104秒）"
+     "e": "12本すべて合格（114秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -163,10 +233,10 @@
   },
   {
    "id": "tex",
-   "version": "0.5.0",
-   "commit": "1c478c0",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "明るい表示を追加する（v0.5.0）",
+   "version": "0.6.1",
+   "commit": "6cf0acc",
+   "date": "2026-12-27T11:26:08Z",
+   "msg": "背景の世界線を全画面に流す",
    "screens": 3,
    "checks": {
     "live-200": {
@@ -227,7 +297,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.5.0"
+     "e": "v0.6.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -243,7 +313,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "8本すべて合格（53秒）"
+     "e": "8本すべて合格（49秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -257,10 +327,10 @@
   },
   {
    "id": "writing",
-   "version": "0.6.0",
-   "commit": "c1c52b8",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "明るい表示を追加する（v0.6.0）",
+   "version": "0.14.0",
+   "commit": "75168e0",
+   "date": "2026-12-28T13:52:14Z",
+   "msg": "FIELD に3Dを足す",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -293,7 +363,7 @@
     },
     "safe-csp": {
      "s": "pass",
-     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-ac"
     },
     "safe-inline": {
      "s": "pass",
@@ -321,7 +391,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.6.0"
+     "e": "v0.14.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -337,7 +407,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "9本すべて合格（72秒）"
+     "e": "15本すべて合格（116秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -351,10 +421,10 @@
   },
   {
    "id": "synthesis",
-   "version": "0.16.1",
-   "commit": "11fe720",
-   "date": "2026-12-26T10:56:06Z",
-   "msg": "v0.16.1: 44px以上のボタン・版の表示・試験の直しを取り込む",
+   "version": "0.19.0",
+   "commit": "7a98382",
+   "date": "2026-12-27T14:38:30Z",
+   "msg": "US配列の置き換えを AOLS と共用する旨を書く",
    "screens": 8,
    "checks": {
     "live-200": {
@@ -415,7 +485,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.16.1"
+     "e": "v0.19.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -431,7 +501,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（89秒）"
+     "e": "1本すべて合格（95秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -445,10 +515,10 @@
   },
   {
    "id": "bio",
-   "version": "0.2.1",
-   "commit": "cfc6bb8",
-   "date": "2026-12-26T10:56:06Z",
-   "msg": "v0.2.1: ホーム画面用のアイコンと名前を取り込む",
+   "version": "0.3.1",
+   "commit": "36bfe4f",
+   "date": "2026-12-27T11:25:56Z",
+   "msg": "背景の世界線を全画面に流す",
    "screens": 6,
    "checks": {
     "live-200": {
@@ -509,7 +579,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.1"
+     "e": "v0.3.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -525,7 +595,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（18秒）"
+     "e": "1本すべて合格（20秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -539,10 +609,10 @@
   },
   {
    "id": "lifelog",
-   "version": "0.5.0",
-   "commit": "cf778a6",
-   "date": "2026-12-26T10:26:38Z",
-   "msg": "明るい表示を追加する（v0.5.0）",
+   "version": "0.7.1",
+   "commit": "4a7b381",
+   "date": "2026-12-27T13:08:31Z",
+   "msg": "背の高い数式の上下が切れるのを直す",
    "screens": 5,
    "checks": {
     "live-200": {
@@ -603,7 +673,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.5.0"
+     "e": "v0.7.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -619,7 +689,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "6本すべて合格（71秒）"
+     "e": "6本すべて合格（76秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -633,10 +703,10 @@
   },
   {
    "id": "ams",
-   "version": "0.5.0",
-   "commit": "ba7ff83",
-   "date": "2026-12-26T10:26:38Z",
-   "msg": "明るい表示を追加する（v0.5.0）",
+   "version": "0.7.0",
+   "commit": "8e93e6f",
+   "date": "2026-12-27T22:57:15Z",
+   "msg": "「ほかN件」を押すと4件目以降が画面の中で開くようにする（v0.7.0）",
    "screens": 1,
    "checks": {
     "live-200": {
@@ -713,7 +783,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（0秒）"
+     "e": "5本すべて合格（0秒）"
     },
     "test-ci": {
      "s": "warn",
@@ -821,10 +891,10 @@
   },
   {
    "id": "pomodoro",
-   "version": "0.2.0",
-   "commit": "5cde84e",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "Amadeus Pomodoro v0.2.0: 明るい表示を追加する",
+   "version": "0.4.1",
+   "commit": "22d3e84",
+   "date": "2026-12-27T13:08:29Z",
+   "msg": "背の高い数式の上下が切れるのを直す",
    "screens": 4,
    "checks": {
     "live-200": {
@@ -885,7 +955,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.0"
+     "e": "v0.4.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -901,7 +971,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（76秒）"
+     "e": "4本すべて合格（78秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -915,24 +985,23 @@
   },
   {
    "id": "training",
-   "local": true,
-   "version": "0.2.0",
-   "commit": "c171043",
-   "date": "2026-12-26T10:26:40Z",
-   "msg": "Amadeus Training v0.2.0: 明るい表示を追加する",
+   "version": "0.4.1",
+   "commit": "d7df82b",
+   "date": "2026-12-27T13:08:33Z",
+   "msg": "背の高い数式の上下が切れるのを直す",
    "screens": 10,
    "checks": {
     "live-200": {
-     "s": "unknown",
-     "e": "公開前（HTTP 404）。ほかの項目は main を手元で起動して測った"
+     "s": "pass",
+     "e": "HTTP 200"
     },
     "live-errors": {
      "s": "pass",
      "e": "10画面を測定、エラーなし"
     },
     "live-sync": {
-     "s": "unknown",
-     "e": "公開前"
+     "s": "pass",
+     "e": "main と一致"
     },
     "dev-overflow": {
      "s": "pass",
@@ -980,7 +1049,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.2.0"
+     "e": "v0.4.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -996,7 +1065,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（27秒）"
+     "e": "4本すべて合格（26秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -1011,10 +1080,10 @@
   {
    "id": "asts",
    "local": true,
-   "version": "0.3.0",
-   "commit": "1d4e971",
-   "date": "2026-12-26T10:26:38Z",
-   "msg": "明るい表示を追加する（0.3.0）",
+   "version": "0.8.1",
+   "commit": "9eb5ffe",
+   "date": "2026-12-27T13:08:36Z",
+   "msg": "背の高い数式の上下が切れるのを直す",
    "screens": 5,
    "checks": {
     "live-200": {
@@ -1075,7 +1144,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.3.0"
+     "e": "v0.8.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -1091,7 +1160,195 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "3本すべて合格（3秒）"
+     "e": "3本すべて合格（5秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
+    }
+   }
+  },
+  {
+   "id": "library",
+   "version": "0.7.1",
+   "commit": "55e9e92",
+   "date": "2026-12-28T13:46:50Z",
+   "msg": "Merge pull request #1: v0.7.1 同じ更新日時の食い違いを直す",
+   "screens": 7,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "7画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "7画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "7画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "7画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: https://cover.openbd.jp https://covers.openlibrary.org https://"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "7画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.7.1"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "8本すべて合格（56秒）"
+    },
+    "test-ci": {
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
+    },
+    "test-green": {
+     "s": "pass",
+     "e": "test.yml が合格"
+    }
+   }
+  },
+  {
+   "id": "aols",
+   "version": "0.6.0",
+   "commit": "52852ba",
+   "date": "2026-12-27T20:16:21Z",
+   "msg": "論文の巡回（第1回）：溶媒の置き換えから学習カード3枚（v0.6.0）",
+   "screens": 10,
+   "checks": {
+    "live-200": {
+     "s": "pass",
+     "e": "HTTP 200"
+    },
+    "live-errors": {
+     "s": "pass",
+     "e": "10画面を測定、エラーなし"
+    },
+    "live-sync": {
+     "s": "pass",
+     "e": "main と一致"
+    },
+    "dev-overflow": {
+     "s": "pass",
+     "e": "10画面を測定、はみ出しなし"
+    },
+    "dev-input": {
+     "s": "pass",
+     "e": "10画面を測定、すべて16px以上"
+    },
+    "dev-tap": {
+     "s": "pass",
+     "e": "10画面を測定、すべて44px以上"
+    },
+    "dev-zoom": {
+     "s": "pass",
+     "e": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    "safe-csp": {
+     "s": "pass",
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    },
+    "safe-inline": {
+     "s": "pass",
+     "e": "script-src 'self'"
+    },
+    "safe-net": {
+     "s": "pass",
+     "e": "10画面を測定、許可外の通信なし"
+    },
+    "des-bg": {
+     "s": "pass",
+     "e": "背景 rgb(0, 0, 0)"
+    },
+    "des-splash": {
+     "s": "pass",
+     "e": "起動演出あり"
+    },
+    "des-motion": {
+     "s": "pass",
+     "e": "指定あり"
+    },
+    "des-home": {
+     "s": "pass",
+     "e": "manifest とアイコンあり"
+    },
+    "care-version": {
+     "s": "pass",
+     "e": "v0.6.0"
+    },
+    "care-changelog": {
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
+    },
+    "care-notes": {
+     "s": "pass",
+     "e": "CLAUDE.md あり"
+    },
+    "care-readme": {
+     "s": "pass",
+     "e": "README.md あり"
+    },
+    "test-suite": {
+     "s": "pass",
+     "e": "4本すべて合格（19秒）"
     },
     "test-ci": {
      "s": "pass",

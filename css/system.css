@@ -18,18 +18,21 @@ h1{letter-spacing:.3em}h1.nm{letter-spacing:.06em;font-size:24px;margin:0}
 .tally b{font-size:34px;font-weight:200;line-height:1.1;font-variant-numeric:tabular-nums}
 .tally span{font-size:13px;color:var(--muted)}
 
-/* 一覧：左の結節点から信号線が各アプリへ伸びる */
-.grid{border-top:1px solid var(--line)}
-.gr{display:grid;grid-template-columns:minmax(210px,1.6fr) repeat(6,minmax(0,1fr)) 24px;align-items:center;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;min-height:62px;position:relative}
-a.gr:hover,a.gr:focus-visible{background:var(--panel,#0b0b0e);outline:none}
-a.gr::before{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--accent);transition:width .25s}
-a.gr::after{content:"";position:absolute;left:16px;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--accent-hi);opacity:.6}
-a.gr:hover::after,a.gr:focus-visible::after{opacity:1;box-shadow:0 0 0 3px var(--soft)}
-.gr.head{min-height:36px;font-size:13px;color:var(--muted)}
-.gr .ap{padding:8px 8px 8px 32px}.gr .ap b{display:block;font-weight:600}.gr .ap small{color:var(--muted);font-size:13px}
+/* 一覧：アイコンと名前のカード */
+.sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.sortbar label{margin:0;font-size:13px;font-weight:400;color:var(--muted)}.sortbar select{width:auto;flex:0 1 220px}
+.cards{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:146px;padding:20px 8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);text-decoration:none;text-align:center;transition:border-color .2s}
+.card b{font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.card:hover,.card:focus-visible{border-color:var(--accent)}.card:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ico{display:block;width:72px;height:72px;border-radius:17px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.badge{position:absolute;top:6px;right:8px;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.arranging .card{cursor:grab;border-style:dashed;border-color:var(--edge,#3a3a42);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.arranging .ico{pointer-events:none}
+.arranging .card.drag{z-index:2;cursor:grabbing;border:1px solid var(--accent);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.who{display:flex;align-items:center;gap:14px}.who .lead2{margin-bottom:0}.who .ico{width:60px;height:60px;border-radius:14px}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 4px;margin:16px 0 10px}
 .cell{text-align:center;font-size:15px;display:flex;flex-direction:column;align-items:center;line-height:1.35}
-.cell small{font-size:12px}.gr.head .cell{font-size:13px}
-.go{color:var(--muted)}
+.cell small{font-size:12px}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted);margin:10px 0 0}
 
 .items{list-style:none;margin:0;padding:0}
@@ -59,12 +62,11 @@ dialog h2{border:0;margin:0 0 6px;padding:0;color:var(--fg);font-size:17px;lette
 @media(max-width:899px){.bar{flex-wrap:wrap;row-gap:4px}.tabs{order:9;flex:1 1 100%}.tabs a{flex:1;padding:0 4px;letter-spacing:.06em}}
 @media(max-width:640px){
   .brand{font-size:14px;letter-spacing:.14em}   /* 右の通知の場所を空ける */
-  .gr.head{display:none}
-  .gr{grid-template-columns:repeat(6,minmax(0,1fr));padding:10px 0}
-  .gr .ap{grid-column:1/-1;padding:0 0 6px 32px}.go{display:none}
-  a.gr::before,a.gr::after{top:26px}
-  .cell::before{content:attr(data-n);font-size:12px;color:var(--muted)}
+  .sortbar{flex-wrap:nowrap}.sortbar label{flex:none}.sortbar select{flex:1}.sortbar button{flex:none;padding:8px 10px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .card{min-height:126px;padding:18px 4px 10px;gap:8px}.card b{font-size:12px}.ico{width:60px;height:60px;border-radius:14px}
   .items li{grid-template-columns:64px minmax(0,1fr)}.items li>.btn2,.items li>a.btn2{grid-column:2;justify-self:start}
   .std thead{display:none}.std tr{display:block;border-top:1px solid var(--line);padding:10px 0}.std td{display:block;border:0;padding:0}
 }
 .grow{flex:1}.near{margin:0 0 6px}.std .w1{width:26%}.std .w3{width:64px}
+.meter{display:flex;align-items:center;gap:12px;margin:0 0 14px}.meter small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}

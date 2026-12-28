@@ -2,7 +2,7 @@
 // node scripts/audit.mjs <クローンを置いたフォルダ>
 import {chromium} from 'playwright';
 import {execFileSync} from 'node:child_process';
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, readFileSync, writeFileSync} from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {CHECKS} from '../js/standard.js';
@@ -107,7 +107,9 @@ async function audit(a) {
   if (srv) put('live-sync', null, '公開前'); else if (html) put('live-sync', html === local, html === local ? 'main と一致' : '公開版と main が異なる（反映待ち、またはキャッシュの可能性）');
   put('des-motion', /prefers-reduced-motion/.test(src), /prefers-reduced-motion/.test(src) ? '指定あり' : '指定なし');
   const pkg = JSON.parse(file('package.json') || '{}'), log = file('CHANGELOG.md');
-  const shown = src.match(/v(\d+\.\d+\.\d+(?:\.\d+)?)/)?.[1] || src.match(/VERSION\s*=\s*['"](\d+\.\d+[\d.]*)/)?.[1] || src.match(/['"](\d+\.\d+\.\d+)['"]/)?.[1];
+  // 全アプリ共通の部品にある数字（時計の初期値 0000.00.00 や KaTeX の版）を、アプリの版と取り違えない
+  const own = git('ls-files').split('\n').filter(f => /^(index\.html|js\/.*\.js)$/.test(f) && !/^js\/(nixie|math|theme|katex.*)\.js$/.test(f)).map(file).join('\n').replaceAll('0000.00.00', '');
+  const shown = own.match(/v(\d+\.\d+\.\d+(?:\.\d+)?)/)?.[1] || own.match(/VERSION\s*=\s*['"](\d+\.\d+[\d.]*)/)?.[1] || own.match(/['"](\d+\.\d+\.\d+)['"]/)?.[1];
   put('care-version', !!shown, shown ? 'v' + shown : 'アプリのコードに版の表示が見つからない');
   put('care-changelog', !!log, log ? 'CHANGELOG.md あり' : 'CHANGELOG.md なし');
   put('care-notes', !!file('CLAUDE.md'), file('CLAUDE.md') ? 'CLAUDE.md あり' : 'CLAUDE.md なし');
@@ -129,8 +131,10 @@ async function audit(a) {
   return {id: a.id, ...(srv ? {local: true} : {}), version: ver, commit, date, msg, screens, checks: Object.fromEntries(CHECKS.map(k => [k.id, c[k.id]]))};
 }
 const now = new Date().toISOString(), list = [...apps], got = {};
-await Promise.all([0, 1, 2].map(async () => { let a; while (a = list.shift()) { got[a.id] = await audit(a); if (!got[a.id].local && got[a.id].checks['live-200'].s !== 'pass' || got[a.id].checks['live-errors'].s === 'unknown') got[a.id] = await audit(a); /* 一時的な通信の失敗なら、もう一度だけ測る */ console.log('済', a.id); } }));
+await Promise.all([0, 1, 2].map(async () => { let a; while (a = list.shift()) { got[a.id] = await audit(a); if (!got[a.id].local && got[a.id].checks['live-200'].s !== 'pass' || got[a.id].checks['live-errors'].s === 'unknown' || /status of (429|5\d\d)/.test(got[a.id].checks['live-errors'].e)) got[a.id] = await audit(a); /* 一時的な通信の失敗なら、もう一度だけ測る */ console.log('済', a.id); } }));
 await browser.close();
+// 一覧のカードに使うアイコンを、各アプリの今のものにそろえる
+for (const a of apps) { const f = path.join(root, a.repo.split('/')[1], 'icons/icon-180.png'); if (existsSync(f)) copyFileSync(f, new URL(`../icons/apps/${a.id}.png`, import.meta.url)); }
 const results = apps.map(a => got[a.id]), changes = [];
 for (const r of results) { const o = before?.results.find(x => x.id === r.id); if (o) for (const k of CHECKS) { const f = o.checks[k.id]?.s, t = r.checks[k.id].s; if (f && f !== t) changes.push({at: now, app: r.id, check: k.id, from: f, to: t}); } }
 const old = (before?.changes || []).map(c => ({at: before.at, ...c})).filter(c => Date.parse(now) - Date.parse(c.at) < 14 * 864e5);

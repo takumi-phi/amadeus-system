@@ -29,11 +29,34 @@ ok(ciVerdict([run(1, 'success', {path: 'dynamic/pages/pages-build-deployment'})]
 const b = await chromium.launch(), ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true}), p = await ctx.newPage(), errs = [];
 p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('request', q => { if (!q.url().startsWith(url) && !/^(blob|data):/.test(q.url())) errs.push('外部 ' + q.url()); });
 await p.goto(url); ok(await p.isVisible('#splash'), '起動演出が出る'); await p.locator('#splash').click(); await p.waitForSelector('#splash', {state: 'hidden'});
-ok(await p.locator('a.gr').count() === JSON.parse(readFileSync(path.join(ROOT, 'data/audit.json'))).results.length, '監査したアプリがすべて並ぶ');
+ok(await p.locator('a.card').count() === JSON.parse(readFileSync(path.join(ROOT, 'data/audit.json'))).results.length, '監査したアプリがすべて並ぶ');
 const fit = async n => { for (const w of [320, 390, 720, 1280]) { await p.setViewportSize({width: w, height: 844}); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) ok(false, `${n} 幅${w}で${o}pxはみ出す`); } await p.setViewportSize({width: 390, height: 844});
   const m = await p.evaluate(() => [...document.querySelectorAll('button,.tabs a,input:not([type=checkbox]):not([hidden]),select,textarea')].filter(e => e.offsetHeight && (e.offsetHeight < 43.5 || /INPUT|SELECT|TEXTAREA/.test(e.tagName) && parseFloat(getComputedStyle(e).fontSize) < 16)).map(e => e.id || e.textContent)); ok(!m.length, `${n}：はみ出しなし・44px・16px ${m}`); };
 await fit('OVERVIEW');
-await p.locator('a.gr').nth(3).click(); await p.waitForSelector('h1.nm'); await fit('アプリ詳細');
+const order = () => p.$$eval('.cards [data-card]', l => l.map(e => e.dataset.card)), pref = () => p.evaluate(() => JSON.parse(localStorage['amadeus-system.overview'] || '{}'));
+ok(await p.$$eval('.cards .ico', l => l.length > 0 && l.every(e => e.complete && e.naturalWidth === 180)), 'すべてのカードにアイコンが出る');
+ok((await p.textContent('[data-card=amadeus] b')) === 'Amadeus Thesis', '論文執筆支援は Amadeus Thesis と出る');
+const first = await order(), home = async () => { await p.goto(url + '#overview'); await p.waitForSelector('.cards'); }, visit = async id => { await home(); await p.click(`[data-card=${id}]`); await p.waitForSelector('.fields'); };
+await visit('tex'); await visit('tex'); await visit('bio'); await home();
+ok((await order()).join() === first.join(), '開いただけでは「自分の順」は変わらない');
+await p.selectOption('#sort', 'often'); await p.waitForFunction(() => document.querySelector('.cards [data-card]').dataset.card === 'tex'); ok((await order()).slice(0, 2).join() === 'tex,bio', 'よく開く順に並ぶ');
+await p.selectOption('#sort', 'recent'); await p.waitForFunction(() => document.querySelector('.cards [data-card]').dataset.card === 'bio'); ok((await order()).slice(0, 2).join() === 'bio,tex', '最近開いた順に並ぶ');
+await p.reload(); await p.waitForFunction(() => document.querySelector('.cards [data-card]')?.dataset.card === 'bio'); ok(await p.inputValue('#sort') === 'recent', '読み直しても並び順が残る');
+await p.selectOption('#sort', 'custom'); await p.waitForFunction(x => document.querySelector('.cards [data-card]').dataset.card === x, first[0]);
+await p.click('#arrange'); await p.waitForSelector('.arranging'); await fit('並べ替え中'); await p.evaluate(() => scrollTo(0, document.querySelector('.cards').offsetTop - 150));
+{ // 指で1枚目を5枚目の位置へ動かす
+  const mid = async i => { const r = await p.locator('.cards [data-card]').nth(i).boundingBox(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; }, a = await mid(0), z = await mid(4), cdp = await ctx.newCDPSession(p), touch = (type, q) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: q ? [q] : []});
+  await touch('touchStart', a); for (let i = 1; i <= 8; i++) { await touch('touchMove', {x: a.x + (z.x - a.x) * i / 8, y: a.y + (z.y - a.y) * i / 8}); await p.waitForTimeout(30); } await touch('touchEnd');
+  await p.waitForTimeout(100); const now = await order(); ok(now.indexOf(first[0]) === 4 && new Set(now).size === first.length && now.filter(x => x !== first[0]).join() === first.slice(1).join(), '指でカードを動かせる');
+  ok(await p.locator('.drag').count() === 0 && (await pref()).order.join() === now.join(), '離すと順番を保存する');
+  await p.locator(`[data-card=${first[0]}]`).focus(); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(50); ok((await order()).indexOf(first[0]) === 3 && await p.evaluate(x => document.activeElement.dataset.card === x, first[0]), '矢印キーでも動かせる');
+}
+const mine = (await order()).join(); await p.click('#arrange'); await p.waitForSelector('a.card'); await p.reload(); await p.waitForFunction(x => document.querySelectorAll('.cards [data-card]').length && [...document.querySelectorAll('.cards [data-card]')].map(e => e.dataset.card).join() === x, mine); ok(true, '読み直しても自分の順が残る');
+await p.evaluate(() => { const k = 'amadeus-system.overview', v = JSON.parse(localStorage[k]); v.order = v.order.filter(x => x !== 'writing').concat('gone'); localStorage[k] = JSON.stringify(v); }); await p.reload(); await p.waitForSelector('.cards'); await p.waitForTimeout(100); ok((await order()).at(-1) === 'writing' && (await order()).length === first.length, '順番の記録にないアプリは後ろに出る');
+{ // ほかのタブで足した課題を、カードを押しただけで消さない
+  await p.evaluate(() => { localStorage['amadeus-system.v1'] = JSON.stringify({issues: [{id: 'other1', app: 'tex', title: '別のタブ', status: 'open', severity: 'mid', note: '', created: '2026', updated: '2026'}], releases: []}); }); await p.click('[data-card=tex]'); await p.waitForSelector('.fields'); await p.waitForTimeout(50); ok(await p.evaluate(() => JSON.parse(localStorage['amadeus-system.v1']).issues.length === 1), 'カードを押しても課題の記録は書き換えない'); await p.evaluate(() => localStorage.removeItem('amadeus-system.v1')); await home(); await p.reload(); await p.waitForSelector('.cards');
+}
+await p.locator('a.card[data-card=synthesis]').click(); await p.waitForSelector('h1.nm'); await fit('アプリ詳細');
 const ask = new URL(await p.locator('a', {hasText: '改善を依頼'}).getAttribute('href')); ok(ask.origin + ask.pathname === 'https://github.com/takumi-phi/amadeus-system/issues/new' && ask.searchParams.get('title').startsWith('[改善][synthesis]') && /版：v\d/.test(ask.searchParams.get('body')), '改善の依頼にアプリと版が入る');
 await p.goto(url + '#app-tex'); await p.waitForFunction(() => document.querySelector('h1.nm')?.textContent.includes('TeX')); ok(await p.locator('a', {hasText: '改善を依頼'}).count() === 0, '対象外のアプリには依頼ボタンを出さない'); 
 const pre = JSON.parse(readFileSync(path.join(ROOT, 'data/audit.json'))).results.filter(r => r.local); ok(pre.every(r => r.checks['live-200'].s === 'unknown' && r.checks['live-sync'].s === 'unknown'), '公開前のアプリは、公開の項目を未確認にする');
@@ -53,7 +76,7 @@ await p.locator('[data-ok]').click(); await p.waitForSelector('[data-reopen]'); 
 await p.goto(url + '#standard'); await p.waitForSelector('#bkOut'); await fit('STANDARD');
 const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bkOut')]), file = await dl.path();
 await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#bkFile', {state: 'attached'}); await p.waitForFunction(() => document.querySelector('#main').textContent.includes('このブラウザの中だけ')); await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: readFileSync(file)}); await p.waitForFunction(() => document.querySelector('#status').textContent.includes('2件'));
-ok(await p.evaluate(() => JSON.parse(localStorage['amadeus-system.v1']).releases.length === 1), '控えから復元できる');
+ok(await p.evaluate(() => JSON.parse(localStorage['amadeus-system.v1']).releases.length === 1), '控えから復元できる'); ok((await pref()).order?.length > 5, '並び順も控えから戻る');
 await p.setInputFiles('#bkFile', {name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"x"}')}); await p.waitForSelector('#alert:not([hidden])'); ok(true, '別の JSON は取り込まない');
 ok(!errs.length, '画面のエラー・外部通信なし ' + errs.join(' / '));
 ok(await p.evaluate(() => fetch('https://example.com/').then(() => false, () => true)), 'CSP が外部への通信を止める');
