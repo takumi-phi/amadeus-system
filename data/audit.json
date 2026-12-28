@@ -1,7 +1,14 @@
 {
- "at": "2026-12-28T14:02:03.839Z",
- "prev": "2026-12-28T13:54:25.291Z",
+ "at": "2026-12-28T21:23:10.590Z",
+ "prev": "2026-12-28T14:02:03.839Z",
  "changes": [
+  {
+   "at": "2026-12-28T21:23:10.590Z",
+   "app": "amadeus",
+   "check": "dev-tap",
+   "from": "warn",
+   "to": "pass"
+  },
   {
    "at": "2026-12-28T14:02:03.839Z",
    "app": "writing",
@@ -139,10 +146,10 @@
  "results": [
   {
    "id": "amadeus",
-   "version": "0.0.19",
-   "commit": "f24a3ff",
-   "date": "2026-12-28T08:25:10Z",
-   "msg": "AWS のカードを論証部品として取り込めるようにする",
+   "version": "0.0.20",
+   "commit": "2797534",
+   "date": "2026-12-28T23:34:02+09:00",
+   "msg": "Merge pull request #8 from takumi-phi/claude/tap-44",
    "screens": 7,
    "checks": {
     "live-200": {
@@ -166,8 +173,8 @@
      "e": "7画面を測定、すべて16px以上"
     },
     "dev-tap": {
-     "s": "warn",
-     "e": "4種類：「業界・学会」32px、「宗教哲学」32px、「認識論」32px、「形而上学」32px"
+     "s": "pass",
+     "e": "7画面を測定、すべて44px以上"
     },
     "dev-zoom": {
      "s": "pass",
@@ -203,7 +210,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.0.19"
+     "e": "v0.0.20"
     },
     "care-changelog": {
      "s": "pass",
@@ -219,7 +226,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "12本すべて合格（114秒）"
+     "e": "12本すべて合格（115秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -327,10 +334,10 @@
   },
   {
    "id": "writing",
-   "version": "0.14.0",
-   "commit": "75168e0",
-   "date": "2026-12-28T13:52:14Z",
-   "msg": "FIELD に3Dを足す",
+   "version": "0.17.0",
+   "commit": "503253a",
+   "date": "2026-12-28T15:41:24Z",
+   "msg": "近傍の書き込みと光の輪（v0.17.0）",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -391,7 +398,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.14.0"
+     "e": "v0.17.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -407,7 +414,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "15本すべて合格（116秒）"
+     "e": "18本すべて合格（138秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -421,10 +428,10 @@
   },
   {
    "id": "synthesis",
-   "version": "0.19.0",
-   "commit": "7a98382",
-   "date": "2026-12-27T14:38:30Z",
-   "msg": "US配列の置き換えを AOLS と共用する旨を書く",
+   "version": "0.20.0",
+   "commit": "f669047",
+   "date": "2026-12-29T00:50:56+09:00",
+   "msg": "Merge pull request #2 from takumi-phi/claude/nixie-times",
    "screens": 8,
    "checks": {
     "live-200": {
@@ -485,7 +492,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.19.0"
+     "e": "v0.20.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -501,7 +508,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "1本すべて合格（95秒）"
+     "e": "1本すべて合格（91秒）"
     },
     "test-ci": {
      "s": "pass",
