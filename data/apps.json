@@ -1,5 +1,5 @@
 [
-{"id":"amadeus","name":"Amadeus","role":"論文執筆支援","repo":"takumi-phi/amadeus","url":"https://takumi-phi.github.io/amadeus/","allow":["https://raw.githubusercontent.com/"],"accent":"#b3122e"},
+{"id":"amadeus","name":"Amadeus Thesis","role":"論文執筆支援","repo":"takumi-phi/amadeus","url":"https://takumi-phi.github.io/amadeus/","allow":["https://raw.githubusercontent.com/"],"accent":"#b3122e"},
 {"id":"tex","name":"Amadeus TeX","role":"LaTeXエディタ","repo":"takumi-phi/amadeus-tex","url":"https://takumi-phi.github.io/amadeus-tex/","allow":[],"accent":"#b3122e"},
 {"id":"writing","name":"Amadeus Writing","role":"断章集と随筆","repo":"takumi-phi/amadeus-writing","url":"https://takumi-phi.github.io/amadeus-writing/","allow":[],"accent":"#b3122e"},
 {"id":"synthesis","improve":true,"name":"Amadeus Synthesis","role":"合成実験の記録","repo":"takumi-phi/amadeus-synthesis","url":"https://takumi-phi.github.io/amadeus-synthesis/","allow":[],"accent":"#b3122e"},

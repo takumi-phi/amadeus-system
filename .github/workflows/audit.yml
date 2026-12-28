@@ -52,12 +52,13 @@ jobs:
           if [ "$AUDIT" = true ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            # 測っている間に main が進んでいても、測定結果の2つは今回のものを丸ごと使う
-            cp data/audit.json data/suites.json "$RUNNER_TEMP/"
+            # 測っている間に main が進んでいても、測定結果の2つとアイコンは今回のものを丸ごと使う
+            cp -r data/audit.json data/suites.json icons/apps "$RUNNER_TEMP/"
             git fetch -q origin "$GITHUB_REF_NAME"
             git reset -q --hard FETCH_HEAD
             cp "$RUNNER_TEMP/audit.json" "$RUNNER_TEMP/suites.json" data/
-            git add data/audit.json data/suites.json
+            cp "$RUNNER_TEMP"/apps/*.png icons/apps/
+            git add data/audit.json data/suites.json icons/apps
             git commit -m "監査 $(TZ=Asia/Tokyo date +%F)"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
