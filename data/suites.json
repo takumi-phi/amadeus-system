@@ -1,12 +1,18 @@
 {
  "amadeus": {
-  "commit": "6724937",
-  "at": "2026-12-27T21:15:20.372Z",
+  "commit": "f24a3ff",
+  "at": "2026-12-28T13:53:03.882Z",
   "files": {
+   "cards": {
+    "code": 0,
+    "timeout": false,
+    "sec": 10,
+    "fails": []
+   },
    "build": {
     "code": 0,
     "timeout": false,
-    "sec": 23,
+    "sec": 24,
     "fails": []
    },
    "math": {
@@ -30,19 +36,19 @@
    "news": {
     "code": 0,
     "timeout": false,
-    "sec": 2,
-    "fails": []
-   },
-   "phone": {
-    "code": 0,
-    "timeout": false,
-    "sec": 7,
+    "sec": 3,
     "fails": []
    },
    "memo": {
     "code": 0,
     "timeout": false,
     "sec": 18,
+    "fails": []
+   },
+   "phone": {
+    "code": 0,
+    "timeout": false,
+    "sec": 7,
     "fails": []
    },
    "search": {
@@ -126,13 +132,19 @@
   }
  },
  "writing": {
-  "commit": "dd5cdf9",
-  "at": "2026-12-27T21:16:32.055Z",
+  "commit": "eb1b7bb",
+  "at": "2026-12-28T13:53:56.812Z",
   "files": {
    "editing": {
     "code": 0,
     "timeout": false,
     "sec": 12,
+    "fails": []
+   },
+   "field": {
+    "code": 0,
+    "timeout": false,
+    "sec": 10,
     "fails": []
    },
    "math": {
@@ -150,7 +162,7 @@
    "flow": {
     "code": 0,
     "timeout": false,
-    "sec": 9,
+    "sec": 8,
     "fails": []
    },
    "quote": {
@@ -270,10 +282,16 @@
   }
  },
  "ams": {
-  "commit": "9dc6f2b",
-  "at": "2026-12-27T21:18:06.745Z",
+  "commit": "8e93e6f",
+  "at": "2026-12-28T13:53:55.615Z",
   "files": {
    "kurisu-repro": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "rest": {
     "code": 0,
     "timeout": false,
     "sec": 0,
@@ -444,25 +462,25 @@
   }
  },
  "library": {
-  "commit": "df4cb54",
-  "at": "2026-12-27T21:19:32.470Z",
+  "commit": "55e9e92",
+  "at": "2026-12-28T13:54:24.660Z",
   "files": {
-   "barcode": {
-    "code": 0,
-    "timeout": false,
-    "sec": 12,
-    "fails": []
-   },
    "collect": {
     "code": 0,
     "timeout": false,
-    "sec": 7,
+    "sec": 6,
     "fails": []
    },
    "merge": {
     "code": 0,
     "timeout": false,
     "sec": 0,
+    "fails": []
+   },
+   "barcode": {
+    "code": 0,
+    "timeout": false,
+    "sec": 12,
     "fails": []
    },
    "phone": {
@@ -474,7 +492,7 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 13,
+    "sec": 14,
     "fails": []
    },
    "tabs": {
@@ -486,13 +504,13 @@
    "writing": {
     "code": 0,
     "timeout": false,
-    "sec": 3,
+    "sec": 2,
     "fails": []
    },
    "sync": {
     "code": 0,
     "timeout": false,
-    "sec": 13,
+    "sec": 14,
     "fails": []
    }
   }

@@ -1,7 +1,35 @@
 {
- "at": "2026-12-27T21:19:48.091Z",
- "prev": "2026-12-26T21:15:03.790Z",
+ "at": "2026-12-28T13:54:25.291Z",
+ "prev": "2026-12-27T21:19:48.091Z",
  "changes": [
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "amadeus",
+   "check": "live-errors",
+   "from": "fail",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "amadeus",
+   "check": "dev-tap",
+   "from": "pass",
+   "to": "warn"
+  },
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "writing",
+   "check": "live-sync",
+   "from": "pass",
+   "to": "fail"
+  },
+  {
+   "at": "2026-12-28T13:54:25.291Z",
+   "app": "ams",
+   "check": "care-version",
+   "from": "pass",
+   "to": "warn"
+  },
   {
    "at": "2026-12-27T21:19:48.091Z",
    "app": "amadeus",
@@ -104,19 +132,19 @@
  "results": [
   {
    "id": "amadeus",
-   "version": "0.0.18",
-   "commit": "6724937",
-   "date": "2026-12-27T13:08:23Z",
-   "msg": "背の高い数式の上下が切れるのを直す",
-   "screens": 6,
+   "version": "0.0.19",
+   "commit": "f24a3ff",
+   "date": "2026-12-28T08:25:10Z",
+   "msg": "AWS のカードを論証部品として取り込めるようにする",
+   "screens": 7,
    "checks": {
     "live-200": {
      "s": "pass",
      "e": "HTTP 200"
     },
     "live-errors": {
-     "s": "fail",
-     "e": "Failed to load resource: the server responded with a status of 503 ()"
+     "s": "pass",
+     "e": "7画面を測定、エラーなし"
     },
     "live-sync": {
      "s": "pass",
@@ -124,15 +152,15 @@
     },
     "dev-overflow": {
      "s": "pass",
-     "e": "6画面を測定、はみ出しなし"
+     "e": "7画面を測定、はみ出しなし"
     },
     "dev-input": {
      "s": "pass",
-     "e": "6画面を測定、すべて16px以上"
+     "e": "7画面を測定、すべて16px以上"
     },
     "dev-tap": {
-     "s": "pass",
-     "e": "6画面を測定、すべて44px以上"
+     "s": "warn",
+     "e": "4種類：「業界・学会」32px、「宗教哲学」32px、「認識論」32px、「形而上学」32px"
     },
     "dev-zoom": {
      "s": "pass",
@@ -140,7 +168,7 @@
     },
     "safe-csp": {
      "s": "pass",
-     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'non"
+     "e": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://raw.githubusercontent.com https://api.gi"
     },
     "safe-inline": {
      "s": "pass",
@@ -148,7 +176,7 @@
     },
     "safe-net": {
      "s": "pass",
-     "e": "6画面を測定、許可外の通信なし"
+     "e": "7画面を測定、許可外の通信なし"
     },
     "des-bg": {
      "s": "pass",
@@ -168,7 +196,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.0.18"
+     "e": "v0.0.19"
     },
     "care-changelog": {
      "s": "pass",
@@ -184,7 +212,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "11本すべて合格（102秒）"
+     "e": "12本すべて合格（114秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -292,10 +320,10 @@
   },
   {
    "id": "writing",
-   "version": "0.12.0",
-   "commit": "dd5cdf9",
-   "date": "2026-12-27T15:43:10Z",
-   "msg": "FLOW：関係を付けたカードを次の一手の候補に出す",
+   "version": "0.13.0",
+   "commit": "eb1b7bb",
+   "date": "2026-12-28T10:36:15Z",
+   "msg": "FIELD：カードを立体の場に置いて見る",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -307,8 +335,8 @@
      "e": "10画面を測定、エラーなし"
     },
     "live-sync": {
-     "s": "pass",
-     "e": "main と一致"
+     "s": "fail",
+     "e": "公開版と main が異なる（反映待ち、またはキャッシュの可能性）"
     },
     "dev-overflow": {
      "s": "pass",
@@ -356,7 +384,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.12.0"
+     "e": "v0.13.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -372,7 +400,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "14本すべて合格（102秒）"
+     "e": "15本すべて合格（111秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -480,7 +508,7 @@
   },
   {
    "id": "bio",
-   "version": "0000.00.00",
+   "version": "0.3.1",
    "commit": "36bfe4f",
    "date": "2026-12-27T11:25:56Z",
    "msg": "背景の世界線を全画面に流す",
@@ -544,7 +572,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0000.00.00"
+     "e": "v0.3.1"
     },
     "care-changelog": {
      "s": "pass",
@@ -668,10 +696,10 @@
   },
   {
    "id": "ams",
-   "version": "0000.00.00",
-   "commit": "9dc6f2b",
-   "date": "2026-12-27T11:25:52Z",
-   "msg": "背景の世界線を全画面に流す",
+   "version": "0.7.0",
+   "commit": "8e93e6f",
+   "date": "2026-12-27T22:57:15Z",
+   "msg": "「ほかN件」を押すと4件目以降が画面の中で開くようにする（v0.7.0）",
    "screens": 1,
    "checks": {
     "live-200": {
@@ -731,8 +759,8 @@
      "e": "manifest とアイコンあり"
     },
     "care-version": {
-     "s": "pass",
-     "e": "v0000.00.00"
+     "s": "warn",
+     "e": "アプリのコードに版の表示が見つからない"
     },
     "care-changelog": {
      "s": "warn",
@@ -748,7 +776,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "4本すべて合格（0秒）"
+     "e": "5本すべて合格（0秒）"
     },
     "test-ci": {
      "s": "warn",
@@ -1139,10 +1167,10 @@
   },
   {
    "id": "library",
-   "version": "0.7.0",
-   "commit": "df4cb54",
-   "date": "2026-12-27T15:35:02Z",
-   "msg": "上端に切り替えメニューを置く",
+   "version": "0.7.1",
+   "commit": "55e9e92",
+   "date": "2026-12-28T13:46:50Z",
+   "msg": "Merge pull request #1: v0.7.1 同じ更新日時の食い違いを直す",
    "screens": 7,
    "checks": {
     "live-200": {
@@ -1203,7 +1231,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.7.0"
+     "e": "v0.7.1"
     },
     "care-changelog": {
      "s": "pass",
