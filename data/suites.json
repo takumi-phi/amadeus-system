@@ -132,8 +132,8 @@
   }
  },
  "writing": {
-  "commit": "503253a",
-  "at": "2026-12-28T21:21:41.622Z",
+  "commit": "32bb751",
+  "at": "2026-12-29T18:10:41.536Z",
   "files": {
    "ags": {
     "code": 0,
@@ -150,16 +150,10 @@
    "ask": {
     "code": 0,
     "timeout": false,
-    "sec": 11,
-    "fails": []
-   },
-   "editing": {
-    "code": 0,
-    "timeout": false,
     "sec": 12,
     "fails": []
    },
-   "field": {
+   "editing": {
     "code": 0,
     "timeout": false,
     "sec": 12,
@@ -169,6 +163,12 @@
     "code": 0,
     "timeout": false,
     "sec": 9,
+    "fails": []
+   },
+   "field": {
+    "code": 0,
+    "timeout": false,
+    "sec": 12,
     "fails": []
    },
    "merge": {
@@ -450,8 +450,8 @@
   }
  },
  "training": {
-  "commit": "d7df82b",
-  "at": "2026-12-27T21:18:40.562Z",
+  "commit": "d41d1b0",
+  "at": "2026-12-29T18:11:00.296Z",
   "files": {
    "lift": {
     "code": 0,
