@@ -78,19 +78,19 @@
   }
  },
  "tex": {
-  "commit": "6cf0acc",
-  "at": "2026-12-27T21:15:43.544Z",
+  "commit": "758bfb6",
+  "at": "2026-12-29T21:23:43.508Z",
   "files": {
-   "editing": {
+   "editor": {
     "code": 0,
     "timeout": false,
     "sec": 11,
     "fails": []
    },
-   "folders": {
+   "editing": {
     "code": 0,
     "timeout": false,
-    "sec": 4,
+    "sec": 12,
     "fails": []
    },
    "merge": {
@@ -99,16 +99,22 @@
     "sec": 0,
     "fails": []
    },
+   "folders": {
+    "code": 0,
+    "timeout": false,
+    "sec": 4,
+    "fails": []
+   },
    "slides": {
     "code": 0,
     "timeout": false,
-    "sec": 5,
+    "sec": 4,
     "fails": []
    },
-   "editor": {
+   "pdf": {
     "code": 0,
     "timeout": false,
-    "sec": 15,
+    "sec": 12,
     "fails": []
    },
    "source": {
@@ -126,7 +132,7 @@
    "smoke": {
     "code": 0,
     "timeout": false,
-    "sec": 13,
+    "sec": 12,
     "fails": []
    }
   }
