@@ -1,7 +1,49 @@
 {
- "at": "2026-12-29T21:23:43.906Z",
- "prev": "2026-12-29T18:11:00.802Z",
+ "at": "2026-12-30T21:23:17.755Z",
+ "prev": "2026-12-29T21:23:43.906Z",
  "changes": [
+  {
+   "at": "2026-12-30T21:23:17.755Z",
+   "app": "ams",
+   "check": "dev-tap",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-30T21:23:17.755Z",
+   "app": "ams",
+   "check": "care-version",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-30T21:23:17.755Z",
+   "app": "ams",
+   "check": "care-changelog",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-30T21:23:17.755Z",
+   "app": "ams",
+   "check": "care-notes",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-30T21:23:17.755Z",
+   "app": "ams",
+   "check": "test-ci",
+   "from": "warn",
+   "to": "pass"
+  },
+  {
+   "at": "2026-12-30T21:23:17.755Z",
+   "app": "ams",
+   "check": "test-green",
+   "from": "unknown",
+   "to": "pass"
+  },
   {
    "at": "2026-12-28T21:23:10.590Z",
    "app": "amadeus",
@@ -334,10 +376,10 @@
   },
   {
    "id": "writing",
-   "version": "0.17.2",
-   "commit": "32bb751",
-   "date": "2026-12-29T11:42:22Z",
-   "msg": "上端のメニューの「提案」を「ASK」にする（v0.17.2）",
+   "version": "0.19.0",
+   "commit": "6eed855",
+   "date": "2026-12-30T12:13:34Z",
+   "msg": "Claude の返事を一押しで取り込めるようにする（v0.19.0）",
    "screens": 10,
    "checks": {
     "live-200": {
@@ -398,7 +440,7 @@
     },
     "care-version": {
      "s": "pass",
-     "e": "v0.17.2"
+     "e": "v0.19.0"
     },
     "care-changelog": {
      "s": "pass",
@@ -414,7 +456,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "18本すべて合格（139秒）"
+     "e": "19本すべて合格（154秒）"
     },
     "test-ci": {
      "s": "pass",
@@ -710,10 +752,10 @@
   },
   {
    "id": "ams",
-   "version": "0.7.0",
-   "commit": "8e93e6f",
-   "date": "2026-12-27T22:57:15Z",
-   "msg": "「ほかN件」を押すと4件目以降が画面の中で開くようにする（v0.7.0）",
+   "version": "0.7.1",
+   "commit": "7c3b5af",
+   "date": "2026-12-31T01:10:11+09:00",
+   "msg": "Merge pull request #2 from takumi-phi/claude/audit-followup",
    "screens": 1,
    "checks": {
     "live-200": {
@@ -737,8 +779,8 @@
      "e": "1画面を測定、すべて16px以上"
     },
     "dev-tap": {
-     "s": "warn",
-     "e": "7種類：「通常3件」36px、「4件以上」36px、「0件」36px、「生成なし」36px、「前回分」36px"
+     "s": "pass",
+     "e": "1画面を測定、すべて44px以上"
     },
     "dev-zoom": {
      "s": "pass",
@@ -773,16 +815,16 @@
      "e": "manifest とアイコンあり"
     },
     "care-version": {
-     "s": "warn",
-     "e": "アプリのコードに版の表示が見つからない"
+     "s": "pass",
+     "e": "v0.7.1"
     },
     "care-changelog": {
-     "s": "warn",
-     "e": "CHANGELOG.md なし"
+     "s": "pass",
+     "e": "CHANGELOG.md あり"
     },
     "care-notes": {
-     "s": "warn",
-     "e": "CLAUDE.md なし"
+     "s": "pass",
+     "e": "CLAUDE.md あり"
     },
     "care-readme": {
      "s": "pass",
@@ -790,15 +832,15 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "5本すべて合格（0秒）"
+     "e": "6本すべて合格（0秒）"
     },
     "test-ci": {
-     "s": "warn",
-     "e": "試験を走らせる設定なし"
+     "s": "pass",
+     "e": ".github/workflows/test.yml"
     },
     "test-green": {
-     "s": "unknown",
-     "e": "自動試験の設定がない"
+     "s": "pass",
+     "e": "test.yml が合格"
     }
    }
   },

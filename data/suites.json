@@ -138,8 +138,8 @@
   }
  },
  "writing": {
-  "commit": "32bb751",
-  "at": "2026-12-29T18:10:41.536Z",
+  "commit": "6eed855",
+  "at": "2026-12-30T21:23:17.079Z",
   "files": {
    "ags": {
     "code": 0,
@@ -174,13 +174,7 @@
    "field": {
     "code": 0,
     "timeout": false,
-    "sec": 12,
-    "fails": []
-   },
-   "merge": {
-    "code": 0,
-    "timeout": false,
-    "sec": 0,
+    "sec": 14,
     "fails": []
    },
    "math": {
@@ -189,16 +183,22 @@
     "sec": 4,
     "fails": []
    },
+   "merge": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
    "quote": {
     "code": 0,
     "timeout": false,
-    "sec": 11,
+    "sec": 12,
     "fails": []
    },
    "offline": {
     "code": 0,
     "timeout": false,
-    "sec": 15,
+    "sec": 17,
     "fails": []
    },
    "shelf": {
@@ -219,6 +219,12 @@
     "sec": 4,
     "fails": []
    },
+   "strength": {
+    "code": 0,
+    "timeout": false,
+    "sec": 7,
+    "fails": []
+   },
    "tabs": {
     "code": 0,
     "timeout": false,
@@ -231,22 +237,22 @@
     "sec": 0,
     "fails": []
    },
+   "smoke": {
+    "code": 0,
+    "timeout": false,
+    "sec": 22,
+    "fails": []
+   },
    "tree": {
     "code": 0,
     "timeout": false,
-    "sec": 5,
+    "sec": 6,
     "fails": []
    },
    "update": {
     "code": 0,
     "timeout": false,
-    "sec": 2,
-    "fails": []
-   },
-   "smoke": {
-    "code": 0,
-    "timeout": false,
-    "sec": 21,
+    "sec": 3,
     "fails": []
    }
   }
@@ -306,8 +312,8 @@
   }
  },
  "ams": {
-  "commit": "8e93e6f",
-  "at": "2026-12-28T13:53:55.615Z",
+  "commit": "7c3b5af",
+  "at": "2026-12-30T21:23:16.136Z",
   "files": {
    "kurisu-repro": {
     "code": 0,
@@ -322,6 +328,12 @@
     "fails": []
    },
    "sw": {
+    "code": 0,
+    "timeout": false,
+    "sec": 0,
+    "fails": []
+   },
+   "version": {
     "code": 0,
     "timeout": false,
     "sec": 0,
