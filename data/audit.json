@@ -1,6 +1,6 @@
 {
- "at": "2026-12-31T21:20:39.787Z",
- "prev": "2026-12-30T21:23:17.755Z",
+ "at": "2027-01-01T21:17:41.378Z",
+ "prev": "2026-12-31T21:20:39.787Z",
  "changes": [
   {
    "at": "2026-12-30T21:23:17.755Z",
@@ -283,9 +283,9 @@
   {
    "id": "tex",
    "version": "0.8.0",
-   "commit": "bef1fd7",
-   "date": "2026-12-31T16:21:13+09:00",
-   "msg": "Merge pull request #2 from takumi-phi/claude/multi-file",
+   "commit": "7fab7df",
+   "date": "2027-01-02T02:05:06+09:00",
+   "msg": "Merge pull request #5 from takumi-phi/tests/merge-boundary-issue-4",
    "screens": 3,
    "checks": {
     "live-200": {
@@ -362,7 +362,7 @@
     },
     "test-suite": {
      "s": "pass",
-     "e": "10本すべて合格（61秒）"
+     "e": "10本すべて合格（71秒）"
     },
     "test-ci": {
      "s": "pass",
